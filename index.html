@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Core Biology 0610 | Revision Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070c18;
+  --surface: #0d1425;
+  --card: #111c35;
+  --border: #1e2d4d;
+  --text: #e8f0fe;
+  --muted: #7a90b8;
+  --accent: #00e5a0;
+  --accent2: #4facfe;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: -40%;
+  left: -20%;
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, rgba(0,229,160,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -30%;
+  right: -20%;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle, rgba(79,172,254,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0,229,160,0.06) 0%, transparent 100%);
+}
+.header-badge {
+  display: inline-block;
+  background: rgba(0,229,160,0.12);
+  border: 1px solid rgba(0,229,160,0.3);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1.2rem;
+}
+header h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+header p {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-top: 0.8rem;
+  font-weight: 400;
+}
+.header-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ─── HOME VIEW ─── */
+#home-view {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 2rem 4rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+/* ─── TOPIC TILE ─── */
+.topic-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.topic-tile::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--tile-color, var(--accent));
+  opacity: 0.8;
+}
+.topic-tile:hover {
+  border-color: var(--tile-color, var(--accent));
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 20px var(--tile-glow, rgba(0,229,160,0.1));
+}
+.tile-number {
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--tile-color, var(--accent));
+  opacity: 0.8;
+  margin-bottom: 0.6rem;
+}
+.tile-emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.tile-name {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+.tile-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.tile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.tile-tags {
+  display: flex;
+  gap: 0.4rem;
+}
+.tile-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+.tile-arrow {
+  color: var(--tile-color, var(--accent));
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+.topic-tile:hover .tile-arrow { transform: translateX(4px); }
+
+/* ─── TOPIC VIEW ─── */
+#topic-view {
+  display: none;
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 2rem;
+}
+.back-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,160,0.05); }
+
+.topic-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.topic-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+.topic-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.topic-subtitle { color: var(--muted); font-size: 0.95rem; }
+
+/* ─── TABS ─── */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.4rem;
+  width: fit-content;
+}
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: var(--active-color, var(--accent));
+  color: #000;
+}
+.tab-btn:not(.active):hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+/* ─── NOTES ─── */
+#notes-content {
+  animation: fadeIn 0.25s ease;
+}
+.notes-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.note-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.8rem;
+  border-left: 3px solid var(--active-color, var(--accent));
+}
+.note-section h3 {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--active-color, var(--accent));
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.note-section p {
+  font-size: 0.9rem;
+  color: #c5d1e8;
+  line-height: 1.8;
+  margin-bottom: 0.8rem;
+}
+.note-section p:last-child { margin-bottom: 0; }
+.note-section ul {
+  margin-left: 1.2rem;
+  font-size: 0.9rem;
+  color: #c5d1e8;
+  line-height: 1.9;
+}
+.note-section ul li { margin-bottom: 0.2rem; }
+.note-section strong { color: var(--active-color, var(--accent)); font-weight: 700; }
+.note-section em { color: #fff; font-style: italic; }
+.key-term {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0;
+  font-size: 0.88rem;
+}
+.key-term .term { color: var(--active-color, var(--accent)); font-weight: 700; font-size: 0.95rem; }
+.key-term .def { color: #c5d1e8; margin-top: 0.3rem; line-height: 1.6; }
+.remember-box {
+  background: rgba(0,229,160,0.05);
+  border: 1px solid rgba(0,229,160,0.2);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0;
+}
+.remember-box.blue { background: rgba(79,172,254,0.05); border-color: rgba(79,172,254,0.2); }
+.remember-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.remember-box.blue .remember-label { color: var(--accent2); }
+.remember-box p { font-size: 0.88rem; color: #c5d1e8; }
+.notes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0.8rem 0;
+}
+.notes-table th {
+  background: rgba(0,0,0,0.3);
+  color: var(--active-color, var(--accent));
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.notes-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(30,45,77,0.5);
+  color: #c5d1e8;
+  vertical-align: top;
+}
+.notes-table tr:last-child td { border-bottom: none; }
+.notes-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ─── FLASHCARDS ─── */
+#flashcards-content {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.fc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.fc-progress {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.fc-count { font-weight: 800; font-size: 1.1rem; color: var(--active-color, var(--accent)); }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+.flashcard {
+  height: 200px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flashcard-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.flashcard-front {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.flashcard-back {
+  background: var(--card);
+  border: 1px solid var(--border);
+  transform: rotateY(180deg);
+  border-left: 3px solid var(--active-color, var(--accent));
+}
+.fc-card-num {
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--active-color, var(--accent));
+  opacity: 0.7;
+}
+.fc-question {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+.fc-answer {
+  font-size: 0.85rem;
+  color: #c5d1e8;
+  line-height: 1.6;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+.fc-hint {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: right;
+  opacity: 0.7;
+}
+.fc-flip-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--active-color, var(--accent));
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .topics-grid { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .header-stats { gap: 1.2rem; }
+  #home-view, #topic-view { padding: 1.5rem 1rem 3rem; }
+  .tabs { flex-wrap: wrap; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge">Cambridge IGCSE · 0610 · 2026–2028</div>
+  <h1>Core Biology<br>Revision Hub</h1>
+  <p>Complete revision notes & flashcards for all 21 topics</p>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-num">21</div><div class="stat-label">Topics</div></div>
+    <div class="stat"><div class="stat-num">420</div><div class="stat-label">Flashcards</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Core Coverage</div></div>
+  </div>
+</header>
+
+<!-- HOME VIEW -->
+<div id="home-view">
+  <div class="section-title">All Topics — Select to Study</div>
+  <div class="topics-grid" id="topics-grid"></div>
+</div>
+
+<!-- TOPIC VIEW -->
+<div id="topic-view">
+  <button class="back-btn" onclick="goHome()">← Back to All Topics</button>
+  <div class="topic-header">
+    <div class="topic-badge" id="topic-badge"></div>
+    <div class="topic-title" id="topic-title"></div>
+    <div class="topic-subtitle" id="topic-subtitle"></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-notes" onclick="showTab('notes')">📋 Notes</button>
+    <button class="tab-btn" id="tab-fc" onclick="showTab('fc')">🃏 Flashcards (20)</button>
+  </div>
+  <div id="notes-content"></div>
+  <div id="flashcards-content">
+    <div class="fc-header">
+      <div><span class="fc-count" id="fc-count">20</span> <span class="fc-progress">flashcards · click a card to reveal answer</span></div>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </div>
+</div>
+
+<script>
+const topics = [
+  {
+    id: 1,
+    title: "Characteristics & Classification",
+    emoji: "🔬",
+    color: "#00e5a0",
+    desc: "Living organisms, MRS GREN, kingdoms & classification keys",
+    notes: `
+      <div class="note-section">
+        <h3>⚡ Characteristics of Living Organisms — MRS GREN</h3>
+        <p>All living organisms share <strong>seven key characteristics</strong>, remembered by the acronym <strong>MRS GREN</strong>:</p>
+        <ul>
+          <li><strong>M</strong>ovement — organisms move parts of their body or the whole organism</li>
+          <li><strong>R</strong>espiration — release of energy from food molecules (glucose)</li>
+          <li><strong>S</strong>ensitivity — ability to detect and respond to changes in the environment</li>
+          <li><strong>G</strong>rowth — permanent increase in size and dry mass</li>
+          <li><strong>R</strong>eproduction — production of offspring</li>
+          <li><strong>E</strong>xcretion — removal of toxic waste products of metabolism</li>
+          <li><strong>N</strong>utrition — obtaining food/energy to drive life processes</li>
+        </ul>
+        <div class="remember-box"><div class="remember-label">⚠ Exam Tip</div><p>Don't confuse excretion with egestion. Excretion removes metabolic WASTE (CO₂, urea). Egestion removes undigested food.</p></div>
+      </div>
+      <div class="note-section">
+        <h3>🏛 Classification — Five Kingdoms</h3>
+        <p>All living things are grouped into <strong>five kingdoms</strong>:</p>
+        <table class="notes-table">
+          <tr><th>Kingdom</th><th>Features</th><th>Examples</th></tr>
+          <tr><td><strong>Animals</strong></td><td>Multicellular, no cell wall, heterotrophic</td><td>Humans, fish, insects</td></tr>
+          <tr><td><strong>Plants</strong></td><td>Multicellular, cell wall (cellulose), autotrophic (photosynthesis)</td><td>Ferns, flowering plants</td></tr>
+          <tr><td><strong>Fungi</strong></td><td>Multicellular (mostly), cell wall (chitin), saprotrophic</td><td>Mushrooms, yeast</td></tr>
+          <tr><td><strong>Protoctists</strong></td><td>Mostly unicellular eukaryotes</td><td>Amoeba, Chlorella, Plasmodium</td></tr>
+          <tr><td><strong>Prokaryotes</strong></td><td>No nucleus, unicellular</td><td>Bacteria</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🐟 Vertebrate Groups</h3>
+        <table class="notes-table">
+          <tr><th>Group</th><th>Skin</th><th>Temperature</th><th>Eggs</th><th>Breathing</th></tr>
+          <tr><td><strong>Fish</strong></td><td>Scales + mucus</td><td>Cold-blooded</td><td>Water, no shell</td><td>Gills</td></tr>
+          <tr><td><strong>Amphibians</strong></td><td>Moist, smooth</td><td>Cold-blooded</td><td>Water, no shell</td><td>Gills (young), lungs (adult)</td></tr>
+          <tr><td><strong>Reptiles</strong></td><td>Dry scales</td><td>Cold-blooded</td><td>Land, leathery shell</td><td>Lungs</td></tr>
+          <tr><td><strong>Birds</strong></td><td>Feathers</td><td>Warm-blooded</td><td>Land, hard shell</td><td>Lungs</td></tr>
+          <tr><td><strong>Mammals</strong></td><td>Hair/fur</td><td>Warm-blooded</td><td>Live young (mostly)</td><td>Lungs</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🌿 Arthropods & Plant Groups</h3>
+        <p>Arthropods have an <strong>exoskeleton</strong>, jointed legs, and a segmented body. The four groups are:</p>
+        <ul>
+          <li><strong>Insects</strong> — 3 body parts, 6 legs, 1 pair antennae (e.g. butterfly)</li>
+          <li><strong>Arachnids</strong> — 2 body parts, 8 legs, no antennae (e.g. spider)</li>
+          <li><strong>Crustaceans</strong> — 2 body parts, 10+ legs, 2 pairs antennae (e.g. crab)</li>
+          <li><strong>Myriapods</strong> — many segments, many legs (e.g. centipede)</li>
+        </ul>
+        <p>Plant groups: <strong>Ferns</strong> (no flowers, spores), <strong>Conifers</strong> (cones, naked seeds), <strong>Flowering plants</strong> (monocots & dicots).</p>
+      </div>
+      <div class="note-section">
+        <h3>🔑 Dichotomous Keys & Binomial Nomenclature</h3>
+        <p>A <strong>dichotomous key</strong> is a series of paired questions used to identify unknown organisms. Each question has only two possible answers, leading you to the organism's identity.</p>
+        <p><strong>Binomial nomenclature</strong> is the two-part naming system: <em>Genus species</em> (e.g. <em>Homo sapiens</em>). The genus starts with a capital letter; species is lowercase. Written in italics or underlined.</p>
+        <div class="remember-box blue"><div class="remember-label">📚 Classification Hierarchy</div><p>Kingdom → Phylum → Class → Order → Family → Genus → Species<br><em>Mnemonic: "King Philip Came Over From Great Spain"</em></p></div>
+      </div>`,
+    cards: [
+      ["What does MRS GREN stand for?","Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition — the 7 characteristics of living organisms"],
+      ["What is the difference between prokaryotic and eukaryotic cells?","Prokaryotic cells have NO membrane-bound nucleus; eukaryotic cells have a true nucleus enclosed in a membrane"],
+      ["Name the five kingdoms of classification","Animals, Plants, Fungi, Protoctists, Prokaryotes"],
+      ["What are the seven levels of classification in order?","Kingdom → Phylum → Class → Order → Family → Genus → Species"],
+      ["Name the five vertebrate groups","Fish, Amphibians, Reptiles, Birds, Mammals"],
+      ["What is binomial nomenclature?","A two-part naming system using Genus and species (e.g. Homo sapiens). Genus = capital; species = lowercase"],
+      ["What shared features do all mammals have?","Warm-blooded, hair or fur, feed young with milk, breathe through lungs"],
+      ["What is a dichotomous key?","A tool for identifying organisms using a series of paired questions with only two possible answers each"],
+      ["What are the main features of arthropods?","Exoskeleton, jointed legs, segmented body — includes insects, arachnids, crustaceans, myriapods"],
+      ["How do fish obtain oxygen?","Fish breathe through gills, extracting dissolved oxygen from water"],
+      ["What distinguishes reptiles from amphibians?","Reptiles: dry scaly skin, lay leathery eggs on land. Amphibians: moist skin, lay eggs in water"],
+      ["What are the main features of fungi?","Cell wall made of chitin, no chlorophyll, feed by saprotrophic nutrition, mostly multicellular"],
+      ["Define 'species'","A group of organisms that can interbreed with each other to produce fertile offspring"],
+      ["What features do birds have?","Feathers, wings, warm-blooded, lay hard-shelled eggs, have a beak/bill, breathe through lungs"],
+      ["What is taxonomy?","The science of naming, describing and classifying living organisms into groups"],
+      ["How are monocots different from dicots?","Monocots: 1 seed leaf, parallel veins, petals in 3s. Dicots: 2 seed leaves, network veins, petals in 4s/5s"],
+      ["What is a protoctist? Give an example","Mostly unicellular eukaryotic organisms — examples include Amoeba, Chlorella, Plasmodium"],
+      ["How many legs does each arthropod group have?","Insects: 6, Arachnids: 8, Crustaceans: 10+, Myriapods: many (varies)"],
+      ["What is excretion? How does it differ from egestion?","Excretion: removal of metabolic waste (CO₂, urea). Egestion: removal of undigested food (faeces)"],
+      ["What does cold-blooded (ectotherm) mean?","Body temperature varies with the environment; the organism cannot internally regulate its own temperature"]
+    ]
+  },
+  {
+    id: 2,
+    title: "Organisation of the Organism",
+    emoji: "🧫",
+    color: "#4facfe",
+    desc: "Cell structure, organelles, specialised cells & levels of organisation",
+    notes: `
+      <div class="note-section">
+        <h3>🔬 Animal Cell Structure</h3>
+        <p>Animal cells contain these key structures:</p>
+        <ul>
+          <li><strong>Nucleus</strong> — contains DNA (chromosomes); controls cell activities</li>
+          <li><strong>Cytoplasm</strong> — jelly-like substance; site of chemical reactions</li>
+          <li><strong>Cell membrane</strong> — partially permeable; controls what enters/leaves</li>
+          <li><strong>Mitochondria</strong> — site of aerobic respiration; produces ATP</li>
+          <li><strong>Ribosomes</strong> — site of protein synthesis</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🌱 Plant Cell — Additional Structures</h3>
+        <p>Plant cells have all animal cell structures PLUS:</p>
+        <ul>
+          <li><strong>Cell wall</strong> — made of cellulose; rigid, provides support and prevents over-expansion</li>
+          <li><strong>Chloroplasts</strong> — contain chlorophyll; site of photosynthesis</li>
+          <li><strong>Large permanent vacuole</strong> — filled with cell sap; maintains turgor pressure</li>
+        </ul>
+        <div class="remember-box"><div class="remember-label">Key Point</div><p>Not all plant cells have chloroplasts — only cells exposed to light (e.g. mesophyll). Root cells have NO chloroplasts.</p></div>
+      </div>
+      <div class="note-section">
+        <h3>🦠 Bacterial Cell Structure</h3>
+        <p>Bacteria are <strong>prokaryotes</strong> — they have NO membrane-bound nucleus.</p>
+        <ul>
+          <li>Cell wall (not cellulose — peptidoglycan)</li>
+          <li>Cell membrane</li>
+          <li>Cytoplasm with ribosomes</li>
+          <li>Circular DNA (no nuclear membrane)</li>
+          <li>Sometimes: plasmids, flagella (for movement), slime capsule</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🏗 Levels of Organisation</h3>
+        <p>Organisation in living organisms: <strong>Cells → Tissues → Organs → Organ Systems → Organisms</strong></p>
+        <ul>
+          <li><strong>Cell</strong> — basic unit of life</li>
+          <li><strong>Tissue</strong> — group of similar cells working together (e.g. muscle tissue)</li>
+          <li><strong>Organ</strong> — group of different tissues performing a function (e.g. heart, leaf)</li>
+          <li><strong>Organ system</strong> — group of organs working together (e.g. digestive system)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>⭐ Specialised Cells</h3>
+        <table class="notes-table">
+          <tr><th>Cell</th><th>Adaptations</th><th>Function</th></tr>
+          <tr><td><strong>Red blood cell</strong></td><td>No nucleus (more haemoglobin), biconcave, flexible</td><td>Carry oxygen</td></tr>
+          <tr><td><strong>Nerve cell</strong></td><td>Long axon, myelin sheath, dendrites</td><td>Transmit impulses</td></tr>
+          <tr><td><strong>Root hair cell</strong></td><td>Long extension = large SA</td><td>Absorb water & minerals</td></tr>
+          <tr><td><strong>Sperm cell</strong></td><td>Flagellum, many mitochondria, acrosome</td><td>Fertilise egg</td></tr>
+          <tr><td><strong>Egg cell</strong></td><td>Large food store (yolk), jelly coat</td><td>Provide nutrients to embryo</td></tr>
+          <tr><td><strong>Guard cell</strong></td><td>Kidney-shaped, uneven wall thickness</td><td>Open/close stomata</td></tr>
+        </table>
+        <p><strong>Stem cells</strong> are undifferentiated cells that can divide and specialise into any cell type. Embryonic stem cells are pluripotent; adult stem cells are more limited.</p>
+      </div>`,
+    cards: [
+      ["Name 5 organelles found in ALL animal cells","Nucleus, cytoplasm, cell membrane, mitochondria, ribosomes"],
+      ["What 3 structures do plant cells have that animal cells lack?","Cell wall (cellulose), chloroplasts, large permanent vacuole"],
+      ["What is the function of mitochondria?","Site of aerobic respiration — produces ATP (energy for cell activities)"],
+      ["What is the function of ribosomes?","Site of protein synthesis — where amino acids are joined to make proteins"],
+      ["What is the function of the cell membrane?","Controls what enters and leaves the cell; it is partially permeable"],
+      ["What is the function of the nucleus?","Controls cell activities; contains DNA organised into chromosomes"],
+      ["What is the function of chloroplasts?","Site of photosynthesis; contain chlorophyll which absorbs light energy"],
+      ["What are the levels of organisation in order?","Cell → Tissue → Organ → Organ System → Organism"],
+      ["How is a red blood cell adapted for its function?","No nucleus (more space for haemoglobin), biconcave disc (large SA), flexible (squeezes through capillaries)"],
+      ["How is a root hair cell adapted?","Long hair-like extension increases surface area for absorption of water and mineral ions"],
+      ["How is a nerve cell (neurone) adapted?","Very long axon to transmit impulses over long distances; myelin sheath for faster conduction"],
+      ["How is a sperm cell adapted?","Tail (flagellum) for movement; many mitochondria for energy; acrosome contains enzymes to penetrate egg"],
+      ["What is a tissue? Give an example","A group of cells of the same type working together — e.g. muscle tissue, epithelial tissue"],
+      ["What is an organ? Give an example","A group of different tissues working together to perform a function — e.g. heart, stomach, leaf"],
+      ["What are stem cells?","Undifferentiated cells that can divide and differentiate into specialised cell types"],
+      ["What is the function of the vacuole in plant cells?","Contains cell sap; maintains turgor pressure, keeping the cell firm"],
+      ["Describe bacterial cell structure","Cell wall (peptidoglycan), cell membrane, cytoplasm, ribosomes, circular DNA — NO membrane-bound nucleus"],
+      ["What is differentiation?","The process by which a cell becomes specialised to perform a specific function"],
+      ["What is the cell wall made of in plant cells? What is its function?","Made of cellulose; provides mechanical strength, prevents cell bursting (prevents over-expansion)"],
+      ["What is the difference between embryonic and adult stem cells?","Embryonic: pluripotent, can become any cell type. Adult: found in specific tissues, more limited in specialisation"]
+    ]
+  },
+  {
+    id: 3,
+    title: "Movement In and Out of Cells",
+    emoji: "💧",
+    color: "#f97316",
+    desc: "Diffusion, osmosis, active transport and factors affecting them",
+    notes: `
+      <div class="note-section">
+        <h3>🌊 Diffusion</h3>
+        <div class="key-term"><div class="term">Diffusion</div><div class="def">The net movement of particles from a region of higher concentration to a region of lower concentration (down a concentration gradient), as a result of their random motion.</div></div>
+        <p>Diffusion is a <strong>passive process</strong> — no energy (ATP) is required. It occurs in gases and liquids.</p>
+        <p><strong>Factors increasing diffusion rate:</strong></p>
+        <ul>
+          <li>Steeper concentration gradient (larger difference)</li>
+          <li>Higher temperature (more kinetic energy)</li>
+          <li>Larger surface area</li>
+          <li>Shorter diffusion distance (thinner membrane)</li>
+          <li>Smaller molecule size</li>
+        </ul>
+        <p><strong>Examples in biology:</strong> O₂ diffusing into blood in alveoli; CO₂ diffusing out of cells; glucose diffusing into cells.</p>
+      </div>
+      <div class="note-section">
+        <h3>💦 Osmosis</h3>
+        <div class="key-term"><div class="term">Osmosis</div><div class="def">The net movement of water molecules from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution) through a partially permeable membrane.</div></div>
+        <ul>
+          <li><strong>Hypotonic solution</strong> (more dilute than cell) → water enters cell → cell swells</li>
+          <li><strong>Hypertonic solution</strong> (more concentrated than cell) → water leaves cell → cell shrinks</li>
+          <li><strong>Isotonic solution</strong> — no net movement of water</li>
+        </ul>
+        <table class="notes-table">
+          <tr><th>Cell type</th><th>In hypotonic solution</th><th>In hypertonic solution</th></tr>
+          <tr><td>Animal cell</td><td>Swells → lysis (bursts)</td><td>Crenation (shrivels)</td></tr>
+          <tr><td>Plant cell</td><td>Turgid (firm)</td><td>Flaccid → plasmolysis</td></tr>
+        </table>
+        <p><strong>Plasmolysis</strong>: The cell membrane pulls away from the cell wall when water is lost. The cell is plasmolysed.</p>
+      </div>
+      <div class="note-section">
+        <h3>⚡ Active Transport</h3>
+        <div class="key-term"><div class="term">Active Transport</div><div class="def">The movement of molecules or ions through a membrane against a concentration gradient (from low to high concentration), using energy from respiration (ATP) and carrier proteins.</div></div>
+        <p><strong>Key features:</strong></p>
+        <ul>
+          <li>Moves substances AGAINST the concentration gradient (low → high)</li>
+          <li>Requires <strong>ATP energy</strong> from respiration</li>
+          <li>Uses specific <strong>carrier proteins</strong> in the membrane</li>
+          <li>Affected by temperature (affects enzyme activity) and oxygen availability</li>
+        </ul>
+        <p><strong>Examples:</strong> Absorption of mineral ions by root hair cells; absorption of glucose from the gut into the bloodstream; uptake of glucose into kidney tubule cells.</p>
+        <div class="remember-box"><div class="remember-label">Summary Comparison</div><p>Diffusion: passive, down gradient, no energy | Osmosis: passive, water only, through semi-permeable membrane | Active transport: active, against gradient, requires ATP + carrier proteins</p></div>
+      </div>`,
+    cards: [
+      ["Define diffusion","The net movement of particles from a region of higher concentration to lower concentration, down a concentration gradient — passive process (no energy required)"],
+      ["Define osmosis","The net movement of water molecules from high water potential to low water potential through a partially permeable membrane — passive process"],
+      ["Define active transport","Movement of molecules/ions against a concentration gradient (from low to high), requiring ATP energy from respiration and carrier proteins"],
+      ["How does temperature affect diffusion rate?","Higher temperature → particles have more kinetic energy → move faster → diffusion rate increases"],
+      ["How does surface area affect diffusion rate?","Larger surface area → more particles can cross at once → faster diffusion rate"],
+      ["What is a concentration gradient?","The difference in concentration of a substance between two regions; diffusion occurs from high to low concentration"],
+      ["What happens to a plant cell placed in a concentrated (hypertonic) solution?","Water leaves by osmosis; cell becomes flaccid; if extreme, the membrane pulls away from the wall — plasmolysis"],
+      ["What happens to a plant cell placed in distilled (hypotonic) water?","Water enters by osmosis; cell becomes turgid; cell wall prevents bursting (no lysis in plants)"],
+      ["What is a partially permeable membrane?","A membrane with small pores that allows water and small molecules to pass but not large molecules"],
+      ["What is plasmolysis?","When a plant cell loses water by osmosis in a hypertonic solution and the cell membrane pulls away from the cell wall"],
+      ["How does diffusion distance affect rate?","Shorter diffusion distance (thinner membrane/tissue) → faster rate of diffusion"],
+      ["Give two biological examples of diffusion","1. O₂ diffusing from alveoli into blood. 2. CO₂ diffusing from respiring cells into blood"],
+      ["Give two biological examples of active transport","1. Root hair cells absorbing mineral ions from soil. 2. Glucose absorbed from gut into blood"],
+      ["What is the key difference between diffusion and active transport?","Diffusion is passive (no energy), moves DOWN gradient. Active transport requires ATP energy and moves AGAINST gradient"],
+      ["What happens to an animal cell in distilled water?","Water enters by osmosis; the cell swells and may burst (lyse) — no cell wall to prevent this"],
+      ["Why do root hair cells need active transport for minerals?","Mineral ion concentration inside root hair > concentration in soil, so they cannot enter by diffusion — must use active transport against gradient"],
+      ["What effect does cyanide (a respiratory poison) have on active transport?","Cyanide stops respiration → no ATP produced → active transport stops (needs energy)"],
+      ["What is turgor pressure?","The pressure exerted by the cell contents pushing outward against the cell wall; keeps plant cells firm/rigid"],
+      ["Define water potential","A measure of how likely water is to move by osmosis; pure water has highest water potential; dissolved solutes lower water potential"],
+      ["How does molecule size affect diffusion?","Smaller molecules diffuse faster; larger molecules diffuse more slowly through a given membrane"]
+    ]
+  },
+  {
+    id: 4,
+    title: "Biological Molecules",
+    emoji: "🧪",
+    color: "#a78bfa",
+    desc: "Carbohydrates, proteins, lipids, water and food tests",
+    notes: `
+      <div class="note-section">
+        <h3>🍞 Carbohydrates</h3>
+        <p>Carbohydrates contain <strong>carbon, hydrogen, and oxygen</strong>. They are the primary energy source.</p>
+        <ul>
+          <li><strong>Monosaccharides</strong> (simple sugars): glucose, fructose, galactose — soluble, sweet</li>
+          <li><strong>Disaccharides</strong>: maltose (glucose+glucose), sucrose (glucose+fructose), lactose</li>
+          <li><strong>Polysaccharides</strong>: starch (energy storage in plants), glycogen (energy storage in animals/liver/muscle), cellulose (plant cell walls — structural)</li>
+        </ul>
+        <p><strong>Glucose</strong> — the main respiratory substrate; formula C₆H₁₂O₆</p>
+      </div>
+      <div class="note-section">
+        <h3>🥩 Proteins</h3>
+        <p>Proteins contain <strong>C, H, O, N</strong> (and sometimes S). They are made of <strong>amino acids</strong> joined by peptide bonds.</p>
+        <ul>
+          <li>20 different amino acids used by living organisms</li>
+          <li>Sequence of amino acids determines protein shape and function</li>
+          <li>Functions: enzymes, antibodies, haemoglobin, structural proteins (keratin, collagen), hormones (insulin)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🧈 Lipids (Fats and Oils)</h3>
+        <p>Lipids contain <strong>C, H, O</strong> — much higher ratio of H:O than carbohydrates. Made of <strong>glycerol + 3 fatty acids</strong>.</p>
+        <ul>
+          <li>Long-term energy store (more energy per gram than carbohydrates)</li>
+          <li>Insulation, protection of organs, component of cell membranes</li>
+          <li>Fats = solid at room temperature (saturated); Oils = liquid at room temperature (unsaturated)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🔬 Food Tests</h3>
+        <table class="notes-table">
+          <tr><th>Food Substance</th><th>Reagent</th><th>Positive Result</th></tr>
+          <tr><td><strong>Starch</strong></td><td>Iodine solution</td><td>Blue-black colour</td></tr>
+          <tr><td><strong>Reducing sugars</strong> (glucose)</td><td>Benedict's solution + heat</td><td>Brick-red precipitate</td></tr>
+          <tr><td><strong>Protein</strong></td><td>Biuret reagent (NaOH + CuSO₄)</td><td>Purple/lilac colour</td></tr>
+          <tr><td><strong>Lipids</strong></td><td>Ethanol emulsion test</td><td>Milky-white emulsion</td></tr>
+        </table>
+        <div class="remember-box"><div class="remember-label">⚠ Exam Tip</div><p>Benedict's test for REDUCING sugars requires heating in a water bath. The precipitate goes from blue → green → yellow → orange → brick-red as sugar concentration increases.</p></div>
+      </div>
+      <div class="note-section">
+        <h3>💧 Water</h3>
+        <p>Water is vital for life. Its roles include:</p>
+        <ul>
+          <li>Solvent for chemical reactions and transport of substances</li>
+          <li>Reactant in photosynthesis and hydrolysis reactions</li>
+          <li>Medium for osmosis</li>
+          <li>Transport medium in blood and xylem</li>
+          <li>Temperature regulation (high specific heat capacity, evaporative cooling)</li>
+        </ul>
+      </div>`,
+    cards: [
+      ["What elements are found in carbohydrates?","Carbon (C), Hydrogen (H), Oxygen (O) — ratio approximately 1:2:1"],
+      ["What is the monomer (building block) of proteins?","Amino acids — joined by peptide bonds to form polypeptides/proteins"],
+      ["What are the three types of carbohydrates?","Monosaccharides (simple sugars), Disaccharides, Polysaccharides"],
+      ["Give the formula for glucose","C₆H₁₂O₆ — a hexose monosaccharide and the primary respiratory substrate"],
+      ["What are lipids made of?","Glycerol + three fatty acid chains — linked by ester bonds"],
+      ["What reagent tests for starch? What is the positive result?","Iodine solution — positive result is blue-black colour"],
+      ["What reagent tests for reducing sugars? What is the positive result?","Benedict's solution + heating — positive result is brick-red precipitate"],
+      ["What reagent tests for proteins? What is the positive result?","Biuret reagent (NaOH + CuSO₄) — positive result is purple/lilac colour"],
+      ["How do you test for lipids?","Ethanol emulsion test — add ethanol, shake, then add water. Milky-white emulsion = positive"],
+      ["What is glycogen and where is it stored?","A polysaccharide; the storage form of glucose in animals — stored in the liver and muscle cells"],
+      ["What is starch made of? Where is it found?","Starch is a polysaccharide made of glucose; found in plant cells as an energy storage molecule"],
+      ["What is cellulose? What is its role?","A polysaccharide made of glucose; forms plant cell walls — provides structural support"],
+      ["What elements do proteins contain?","C, H, O, N (nitrogen) — and sometimes sulfur (S)"],
+      ["Why is water important as a solvent?","It dissolves many substances, allowing chemical reactions to occur and substances to be transported in solution"],
+      ["Give 3 functions of proteins","Enzymes (catalysis), antibodies (immunity), haemoglobin (oxygen transport), structural (keratin, collagen), hormones (insulin)"],
+      ["What is the difference between a fat and an oil?","Fats are solid at room temperature (saturated fatty acids); oils are liquid at room temperature (unsaturated fatty acids)"],
+      ["What is the difference between a monosaccharide and a disaccharide?","Monosaccharide = single sugar unit (e.g. glucose). Disaccharide = two sugar units joined (e.g. maltose, sucrose)"],
+      ["What are the two elements unique to proteins compared to carbs and lipids?","Nitrogen (N) — and sometimes Sulfur (S) — these are not found in carbohydrates or lipids"],
+      ["Why do lipids store more energy per gram than carbohydrates?","Lipids have a much higher ratio of H:O atoms, meaning more energy is released when they are oxidised in respiration"],
+      ["What happens in Benedict's test as sugar concentration increases?","Colour changes: Blue (no sugar) → Green → Yellow → Orange → Brick-red (high sugar concentration)"]
+    ]
+  },
+  {
+    id: 5,
+    title: "Enzymes",
+    emoji: "⚗️",
+    color: "#f59e0b",
+    desc: "Biological catalysts, active site, lock & key model, denaturation",
+    notes: `
+      <div class="note-section">
+        <h3>🔬 What are Enzymes?</h3>
+        <div class="key-term"><div class="term">Enzyme</div><div class="def">A biological catalyst — a protein that speeds up the rate of a chemical reaction without being used up. Each enzyme is specific to one reaction.</div></div>
+        <ul>
+          <li>Enzymes are <strong>proteins</strong> with a specific 3D shape</li>
+          <li>They have an <strong>active site</strong> — a specific region where the substrate binds</li>
+          <li>Enzymes are <strong>not consumed</strong> in the reaction; they can be reused</li>
+          <li>They lower the <strong>activation energy</strong> needed for a reaction</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🔐 Lock and Key Model</h3>
+        <p>The substrate fits precisely into the active site like a <strong>key into a lock</strong>. This forms an <strong>enzyme-substrate complex</strong>. After reaction, products are released and the enzyme returns to its original shape.</p>
+        <p>This explains enzyme <strong>specificity</strong> — each enzyme only works on one specific substrate because only the correct substrate fits the active site.</p>
+      </div>
+      <div class="note-section">
+        <h3>🌡 Effect of Temperature</h3>
+        <ul>
+          <li>As temperature <strong>increases</strong> → more kinetic energy → more enzyme-substrate collisions → faster rate</li>
+          <li><strong>Optimum temperature</strong>: maximum rate (37°C for human enzymes)</li>
+          <li>Above optimum → enzyme is <strong>denatured</strong> — active site changes shape permanently, substrate no longer fits</li>
+          <li>Below optimum → fewer collisions → slower rate (but not denatured)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>⚗️ Effect of pH</h3>
+        <ul>
+          <li>Each enzyme has an <strong>optimum pH</strong></li>
+          <li>pH too high or too low → H⁺ ions disrupt bonds → active site changes shape → enzyme denatured</li>
+          <li>Pepsin (stomach): optimum pH 2; Salivary amylase: optimum pH 7; Arginase (liver): optimum pH 9-10</li>
+        </ul>
+        <div class="remember-box"><div class="remember-label">Key Term — Denaturation</div><p>Denaturation: a permanent change in the shape of an enzyme's active site caused by high temperature or extreme pH. The enzyme can no longer catalyse the reaction.</p></div>
+      </div>
+      <div class="note-section">
+        <h3>📋 Types of Enzymes & Uses</h3>
+        <table class="notes-table">
+          <tr><th>Enzyme</th><th>Substrate</th><th>Product</th><th>Location</th></tr>
+          <tr><td>Amylase</td><td>Starch</td><td>Maltose</td><td>Saliva, pancreas</td></tr>
+          <tr><td>Protease</td><td>Proteins</td><td>Amino acids</td><td>Stomach, pancreas</td></tr>
+          <tr><td>Lipase</td><td>Lipids</td><td>Glycerol + fatty acids</td><td>Pancreas, small intestine</td></tr>
+          <tr><td>Catalase</td><td>H₂O₂</td><td>Water + oxygen</td><td>Most cells (liver)</td></tr>
+        </table>
+        <p><strong>Industrial uses:</strong> Biological detergents (protease/lipase), food industry (amylase to make syrups), medicine (diagnostic tests).</p>
+      </div>`,
+    cards: [
+      ["What is an enzyme?","A biological catalyst — a protein that speeds up chemical reactions without being used up; highly specific to one substrate"],
+      ["What is the active site of an enzyme?","The specific region of the enzyme with a unique 3D shape that the substrate binds to; complementary shape to the substrate"],
+      ["Explain the lock and key model","The substrate (key) fits precisely into the active site (lock), forming an enzyme-substrate complex; products released, enzyme unchanged"],
+      ["What does it mean for an enzyme to be specific?","Each enzyme only works on ONE type of substrate, because only that substrate has the complementary shape to fit the active site"],
+      ["What is activation energy?","The energy needed to start a chemical reaction; enzymes lower activation energy, making reactions faster"],
+      ["How does increasing temperature affect enzyme activity?","Increases rate up to the optimum temperature (more collisions); above optimum, enzyme denatures — active site changes shape permanently"],
+      ["What is denaturation?","A permanent change in the shape of an enzyme's active site (due to high temperature or extreme pH), so the substrate can no longer bind"],
+      ["What is the optimum temperature for most human enzymes?","37°C — matches normal human body temperature"],
+      ["How does pH affect enzyme activity?","Enzymes have an optimum pH; too high or too low pH changes active site shape through denaturation"],
+      ["What is the optimum pH for pepsin (stomach protease)?","pH 2 — pepsin works in the highly acidic stomach environment"],
+      ["What does amylase digest? What is the product?","Amylase digests starch → breaks it down into maltose (a disaccharide)"],
+      ["What does protease digest? Where is it made?","Protease digests proteins → amino acids; made in the stomach (pepsin) and pancreas"],
+      ["What does lipase produce?","Lipase breaks down lipids into glycerol and fatty acids"],
+      ["What is an enzyme-substrate complex?","The temporary structure formed when a substrate binds to the active site of an enzyme"],
+      ["Why is enzyme concentration important?","More enzyme molecules → more active sites available → reaction rate increases (until substrate becomes limiting)"],
+      ["What happens to enzyme rate when substrate concentration increases?","Rate increases until all active sites are occupied; then adding more substrate has no effect (enzyme is the limiting factor)"],
+      ["Give an industrial use of proteases","In biological washing detergents to break down protein stains (blood, sweat) at low temperatures"],
+      ["What is catalase? What is its reaction?","An enzyme found in cells (esp. liver) that breaks down toxic hydrogen peroxide (H₂O₂) into water and oxygen"],
+      ["How would you investigate the effect of temperature on enzyme activity?","Use same enzyme + substrate concentration, vary temperature using water baths, measure rate of reaction (e.g. time for colour change)"],
+      ["Can a denatured enzyme return to its original shape?","No — denaturation is PERMANENT. The enzyme cannot be re-activated by cooling or adjusting pH"]
+    ]
+  },
+  {
+    id: 6,
+    title: "Plant Nutrition",
+    emoji: "🌿",
+    color: "#22c55e",
+    desc: "Photosynthesis, limiting factors, leaf structure and mineral ions",
+    notes: `
+      <div class="note-section">
+        <h3>☀️ Photosynthesis</h3>
+        <div class="key-term"><div class="term">Photosynthesis</div><div class="def">The process by which green plants use light energy to convert carbon dioxide and water into glucose and oxygen.</div></div>
+        <p><strong>Word equation:</strong> Carbon dioxide + water → glucose + oxygen</p>
+        <p><strong>Symbol equation:</strong> 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</p>
+        <p>Photosynthesis requires: <strong>light energy</strong> (absorbed by chlorophyll), <strong>CO₂</strong> (from air via stomata), <strong>water</strong> (from roots via xylem).</p>
+        <p>Photosynthesis occurs in the <strong>chloroplasts</strong>, which contain <strong>chlorophyll</strong> (a green pigment that absorbs red and blue light).</p>
+      </div>
+      <div class="note-section">
+        <h3>⚡ Limiting Factors</h3>
+        <p>A limiting factor is the factor present at the lowest level that restricts the rate of photosynthesis.</p>
+        <ul>
+          <li><strong>Light intensity</strong>: more light → faster rate (up to a point)</li>
+          <li><strong>CO₂ concentration</strong>: more CO₂ → faster rate (up to a point)</li>
+          <li><strong>Temperature</strong>: higher temperature → faster rate; too high → enzymes denature, rate falls</li>
+          <li><strong>Water</strong>: severe shortage can limit rate; also causes stomata to close</li>
+        </ul>
+        <div class="remember-box"><div class="remember-label">Compensation Point</div><p>The light intensity at which the rate of photosynthesis equals the rate of respiration — no net gas exchange.</p></div>
+      </div>
+      <div class="note-section">
+        <h3>🍃 Leaf Structure for Photosynthesis</h3>
+        <table class="notes-table">
+          <tr><th>Feature</th><th>How it aids photosynthesis</th></tr>
+          <tr><td>Broad and flat</td><td>Large surface area to absorb light</td></tr>
+          <tr><td>Thin</td><td>Short diffusion distance for CO₂ and O₂</td></tr>
+          <tr><td>Stomata (lower surface)</td><td>Allow CO₂ in and O₂ out</td></tr>
+          <tr><td>Palisade mesophyll</td><td>Packed with chloroplasts; main photosynthesis site</td></tr>
+          <tr><td>Spongy mesophyll</td><td>Air spaces for gas diffusion</td></tr>
+          <tr><td>Vascular bundles (veins)</td><td>Xylem brings water; phloem takes away sucrose</td></tr>
+          <tr><td>Waxy cuticle</td><td>Reduces water loss from upper surface</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🌱 Mineral Ions</h3>
+        <table class="notes-table">
+          <tr><th>Ion</th><th>Used for</th><th>Deficiency symptom</th></tr>
+          <tr><td><strong>Nitrate (NO₃⁻)</strong></td><td>Making amino acids and proteins; nucleic acids</td><td>Stunted growth, yellow leaves</td></tr>
+          <tr><td><strong>Magnesium (Mg²⁺)</strong></td><td>Making chlorophyll</td><td>Yellow leaves (chlorosis)</td></tr>
+        </table>
+        <p>Mineral ions are absorbed by <strong>root hair cells</strong> via active transport (against concentration gradient).</p>
+      </div>`,
+    cards: [
+      ["Write the word equation for photosynthesis","Carbon dioxide + water → glucose + oxygen (using light energy, absorbed by chlorophyll)"],
+      ["Write the symbol equation for photosynthesis","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"],
+      ["Where does photosynthesis take place in the cell?","In the chloroplasts — which contain the green pigment chlorophyll"],
+      ["What is chlorophyll? What does it do?","A green pigment found in chloroplasts; absorbs light energy (red and blue light) for photosynthesis"],
+      ["What are the three raw materials needed for photosynthesis?","Carbon dioxide (CO₂), water (H₂O), and light energy"],
+      ["What are the three main limiting factors of photosynthesis?","Light intensity, carbon dioxide concentration, and temperature"],
+      ["How does increasing light intensity affect photosynthesis rate?","Increases rate until another factor becomes limiting (e.g. CO₂ or temperature)"],
+      ["How does temperature affect photosynthesis?","Increases rate up to optimum (~25-30°C); above optimum, enzymes denature and rate drops sharply"],
+      ["What is the role of the palisade mesophyll layer?","Contains densely packed cells with many chloroplasts; the main site of photosynthesis in the leaf"],
+      ["What is the role of the spongy mesophyll?","Contains large air spaces that allow diffusion of CO₂ and O₂ between cells and stomata"],
+      ["Why are stomata mainly on the lower surface of the leaf?","Reduces water loss by transpiration (lower surface is cooler and less exposed to direct sunlight)"],
+      ["What do guard cells do?","Control the opening and closing of stomata — they open when turgid (daytime) and close when flaccid"],
+      ["What mineral ion is needed to make chlorophyll? Deficiency symptom?","Magnesium (Mg²⁺) — deficiency causes yellowing of leaves (chlorosis)"],
+      ["What is nitrate needed for in plants? Deficiency symptom?","Making amino acids and proteins — deficiency causes stunted growth and yellowing of older leaves"],
+      ["What is the compensation point?","The light intensity where the rate of photosynthesis equals the rate of respiration — no net gas exchange"],
+      ["How do plants use glucose produced in photosynthesis?","Respiration (energy), making cellulose (cell walls), making starch (storage), making proteins (with nitrates), making fats"],
+      ["Why do plants carry out both photosynthesis and respiration?","Photosynthesis produces glucose and oxygen; respiration is needed continuously to release energy for cell processes"],
+      ["How is water transported from roots to leaves for photosynthesis?","Through the xylem vessels — pulled up by the transpiration stream"],
+      ["Why are leaves broad and flat?","To maximise the surface area for absorbing sunlight and CO₂ for photosynthesis"],
+      ["What is starch? Why do plants store glucose as starch?","Starch is an insoluble polysaccharide; stored in chloroplasts and cells. Insoluble so it doesn't affect osmosis; compact energy store"]
+    ]
+  },
+  {
+    id: 7,
+    title: "Human Nutrition",
+    emoji: "🍎",
+    color: "#ef4444",
+    desc: "Nutrients, balanced diet, digestion, absorption and malnutrition",
+    notes: `
+      <div class="note-section">
+        <h3>🥗 Balanced Diet</h3>
+        <p>A balanced diet contains the correct amounts of all <strong>seven food components</strong>:</p>
+        <table class="notes-table">
+          <tr><th>Nutrient</th><th>Function</th><th>Sources</th></tr>
+          <tr><td><strong>Carbohydrates</strong></td><td>Energy source</td><td>Bread, rice, pasta, sugar</td></tr>
+          <tr><td><strong>Proteins</strong></td><td>Growth and repair</td><td>Meat, eggs, beans, fish</td></tr>
+          <tr><td><strong>Lipids</strong></td><td>Energy store, insulation, cell membranes</td><td>Butter, oil, nuts, cheese</td></tr>
+          <tr><td><strong>Vitamins</strong></td><td>Metabolic processes (e.g. Vitamin C → no scurvy; Vitamin D → bone formation)</td><td>Fruits, vegetables, sunlight</td></tr>
+          <tr><td><strong>Minerals</strong></td><td>Various (iron → haemoglobin; calcium → bones/teeth)</td><td>Dairy, meat, leafy greens</td></tr>
+          <tr><td><strong>Water</strong></td><td>Solvent, transport, chemical reactions</td><td>Drinks, food</td></tr>
+          <tr><td><strong>Dietary fibre</strong></td><td>Prevents constipation; aids gut movement (peristalsis)</td><td>Wholegrain, vegetables</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🔄 Digestion</h3>
+        <p><strong>Physical digestion</strong>: breaking food into smaller pieces (teeth, stomach churning, bile emulsification) → increases surface area for chemical digestion.</p>
+        <p><strong>Chemical digestion</strong>: enzymes break large insoluble molecules into small soluble ones that can be absorbed.</p>
+        <table class="notes-table">
+          <tr><th>Organ</th><th>Digestive juice</th><th>Enzymes/chemicals</th><th>Action</th></tr>
+          <tr><td>Mouth</td><td>Saliva</td><td>Salivary amylase</td><td>Starch → maltose</td></tr>
+          <tr><td>Stomach</td><td>Gastric juice</td><td>Pepsin (protease), HCl</td><td>Proteins → peptides; kills bacteria</td></tr>
+          <tr><td>Small intestine</td><td>Pancreatic juice, bile</td><td>Amylase, protease, lipase</td><td>Complete digestion of all food types</td></tr>
+        </table>
+        <p><strong>Bile</strong> is made in the liver, stored in the gall bladder, and released into the duodenum. It emulsifies fats (breaks into small droplets → increases SA for lipase).</p>
+      </div>
+      <div class="note-section">
+        <h3>🫁 Absorption</h3>
+        <p>Absorption occurs mainly in the <strong>small intestine</strong> (ileum). The inner surface is lined with <strong>villi</strong> and <strong>microvilli</strong> (on epithelial cells) to increase surface area.</p>
+        <p>Adaptations of villi: large surface area, one-cell-thick epithelium (short diffusion distance), good blood supply (capillaries and lacteal), microvilli on surface cells.</p>
+        <ul>
+          <li>Glucose and amino acids → absorbed into blood capillaries → portal vein → liver</li>
+          <li>Glycerol and fatty acids → reassembled into lipids → absorbed into lacteal (lymph)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>⚠️ Malnutrition</h3>
+        <ul>
+          <li><strong>Obesity</strong>: excess calorie intake; increases risk of type 2 diabetes, heart disease, hypertension</li>
+          <li><strong>Coronary heart disease</strong>: excess saturated fat → high LDL cholesterol → arterial plaques</li>
+          <li><strong>Scurvy</strong>: Vitamin C deficiency → bleeding gums, poor wound healing</li>
+          <li><strong>Rickets</strong>: Vitamin D/calcium deficiency → soft, weak bones</li>
+          <li><strong>Anaemia</strong>: iron deficiency → less haemoglobin → fatigue, pale skin</li>
+          <li><strong>Kwashiorkor</strong>: protein deficiency in children → swollen abdomen, muscle wasting</li>
+        </ul>
+      </div>`,
+    cards: [
+      ["Name the seven components of a balanced diet","Carbohydrates, proteins, lipids (fats), vitamins, minerals, water, dietary fibre"],
+      ["What is the function of dietary fibre?","Prevents constipation; keeps food moving through the gut by stimulating peristalsis; reduces risk of bowel cancer"],
+      ["What is the difference between physical and chemical digestion?","Physical: breaks food into smaller pieces (↑SA). Chemical: enzymes break large insoluble molecules into small soluble ones"],
+      ["Where is bile produced? What does it do?","Made in the liver, stored in gall bladder; emulsifies fats into small droplets, increasing surface area for lipase action"],
+      ["What enzyme is found in saliva? What does it digest?","Salivary amylase — breaks down starch into maltose"],
+      ["What is the role of hydrochloric acid in the stomach?","Kills bacteria in food; provides optimal low pH (pH 2) for pepsin (protease) to work"],
+      ["What adaptations do villi have for absorption?","Large surface area, one-cell-thick epithelium, rich blood supply (capillaries), lacteal (for fat absorption), microvilli"],
+      ["Where are glucose and amino acids absorbed into?","Absorbed into blood capillaries in the villi → travel via the hepatic portal vein to the liver"],
+      ["How are fatty acids and glycerol absorbed?","Reassembled into lipids in the epithelial cells → absorbed into lacteals (lymph vessels) in the villi"],
+      ["What is peristalsis?","Waves of muscular contraction in the gut wall that push food along the digestive tract"],
+      ["What disease is caused by Vitamin C deficiency?","Scurvy — symptoms: bleeding gums, slow wound healing, bruising easily"],
+      ["What disease is caused by Vitamin D/calcium deficiency in children?","Rickets — soft, weak bones that may bow under body weight"],
+      ["What is kwashiorkor?","A disease caused by severe protein deficiency in children — symptoms include swollen abdomen, wasted muscles, skin problems"],
+      ["What is anaemia? What nutrient deficiency causes it?","Anaemia: reduced haemoglobin/red blood cells → fatigue, pale skin. Caused by iron deficiency"],
+      ["What are the health risks of obesity?","Type 2 diabetes, coronary heart disease, high blood pressure (hypertension), stroke, joint problems"],
+      ["What is the function of calcium in the body?","Formation and maintenance of strong bones and teeth; also needed for muscle contraction and blood clotting"],
+      ["What is the function of iron in the body?","Component of haemoglobin in red blood cells — needed for oxygen transport"],
+      ["Where does most chemical digestion and absorption occur?","In the small intestine (duodenum for digestion; ileum for absorption)"],
+      ["What is the role of the large intestine?","Absorbs water from undigested food; produces and stores faeces for elimination"],
+      ["What is the function of the liver in digestion?","Produces bile; processes absorbed nutrients; detoxifies harmful substances; stores glycogen (glucose)"]
+    ]
+  },
+  {
+    id: 8,
+    title: "Transport in Plants",
+    emoji: "🌱",
+    color: "#06b6d4",
+    desc: "Xylem, phloem, transpiration, stomata and wilting",
+    notes: `
+      <div class="note-section">
+        <h3>🔴 Xylem and Phloem</h3>
+        <table class="notes-table">
+          <tr><th>Feature</th><th>Xylem</th><th>Phloem</th></tr>
+          <tr><td>Transports</td><td>Water and mineral ions</td><td>Sucrose and amino acids (assimilates)</td></tr>
+          <tr><td>Direction</td><td>One-way: root → stem → leaf (upwards)</td><td>Two-way: up and down (from source to sink)</td></tr>
+          <tr><td>Cells</td><td>Dead, hollow tubes</td><td>Living cells (sieve tubes + companion cells)</td></tr>
+          <tr><td>Walls</td><td>Thickened with lignin</td><td>Not lignified</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>💧 Transpiration</h3>
+        <div class="key-term"><div class="term">Transpiration</div><div class="def">The loss of water vapour from plant leaves, mainly through the stomata, due to evaporation.</div></div>
+        <p>Water moves by osmosis from roots → up xylem → out through stomata. This is the <strong>transpiration stream</strong>.</p>
+        <p><strong>Factors increasing transpiration rate:</strong></p>
+        <ul>
+          <li>Higher temperature (more evaporation)</li>
+          <li>Higher light intensity (stomata open wider)</li>
+          <li>Lower humidity (steeper water potential gradient)</li>
+          <li>Higher wind speed (removes water vapour, maintains gradient)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🔬 Stomata and Guard Cells</h3>
+        <p>Stomata are tiny pores, mainly on the lower epidermis, surrounded by pairs of <strong>guard cells</strong>.</p>
+        <ul>
+          <li><strong>Open</strong> during the day: guard cells absorb water → become turgid → curved shape → pore opens (allows CO₂ in for photosynthesis)</li>
+          <li><strong>Closed</strong> at night or during drought: guard cells lose water → flaccid → pore closes (reduces water loss)</li>
+        </ul>
+        <p>Guard cells have <strong>unevenly thickened walls</strong> — the inner wall is thicker, causing them to curve and open when turgid.</p>
+      </div>
+      <div class="note-section">
+        <h3>🥀 Wilting</h3>
+        <p>Wilting occurs when a plant loses more water by transpiration than it takes in by osmosis. The cells become <strong>flaccid</strong> (lose turgor), causing drooping of leaves and stems.</p>
+        <div class="remember-box"><div class="remember-label">Root Hair Cells</div><p>Root hair cells have a large surface area for absorption of water (osmosis) and mineral ions (active transport). They are thin-walled and very close to the xylem.</p></div>
+      </div>`,
+    cards: [
+      ["What does xylem transport? In which direction?","Water and mineral ions — only upward, from roots to leaves (unidirectional)"],
+      ["What does phloem transport? In which direction?","Dissolved organic solutes — sucrose and amino acids, in BOTH directions (from source to sink — bidirectional)"],
+      ["What are xylem vessels made of? Why are they useful?","Dead, hollow cells with no cross walls; lignified walls for strength; continuous tube for water flow"],
+      ["Define transpiration","The loss of water vapour from plant leaves (mainly through stomata) due to evaporation"],
+      ["List 4 factors that increase the rate of transpiration","Higher temperature, higher light intensity, lower humidity, higher wind speed"],
+      ["How do guard cells open stomata?","Guard cells absorb water → become turgid → unevenly thickened walls cause them to curve outward → pore opens"],
+      ["Why do stomata close at night?","No photosynthesis at night → stomata close to reduce water loss; light triggers guard cells to open"],
+      ["What is the transpiration stream?","The continuous flow of water from roots → xylem → leaves → evaporates out through stomata"],
+      ["What is wilting?","When a plant loses more water than it absorbs → cells become flaccid → leaves and stems droop"],
+      ["How are root hair cells adapted for water absorption?","Long hair-like projection → large surface area; thin wall → short diffusion distance; close to xylem"],
+      ["What is translocation?","The transport of dissolved organic substances (sucrose, amino acids) through the phloem"],
+      ["Why is phloem transport called bidirectional?","Sucrose moves from 'source' (leaves where made) to 'sink' (roots, fruits, growing regions) — can move both up and down"],
+      ["How does humidity affect transpiration?","Low humidity → steep water potential gradient between leaf and air → faster transpiration"],
+      ["How does wind speed affect transpiration?","Higher wind speed removes water vapour from around the leaf → maintains steep gradient → faster transpiration"],
+      ["What is the role of lignin in xylem?","Provides structural support to xylem walls; prevents xylem from collapsing under tension; makes xylem waterproof"],
+      ["What does 'turgid' mean in plant biology?","A cell is turgid when it has absorbed water by osmosis and is firm due to turgor pressure against the cell wall"],
+      ["Why are stomata mainly on the lower surface of leaves?","Lower surface is cooler and less exposed to sunlight → reduces water loss by transpiration"],
+      ["What is a 'source' and 'sink' in translocation?","Source: where sucrose is made (leaf). Sink: where sucrose is used or stored (roots, fruits, growing tips)"],
+      ["How can you measure transpiration rate?","Using a potometer — measures the rate of water uptake by a cut shoot as a proxy for transpiration rate"],
+      ["What happens to xylem if water supply is cut off?","Air bubbles (embolism) can form, breaking the water column and stopping transport; wilting occurs"]
+    ]
+  },
+  {
+    id: 9,
+    title: "Transport in Humans",
+    emoji: "❤️",
+    color: "#ec4899",
+    desc: "Blood, heart structure, cardiac cycle, blood vessels and blood groups",
+    notes: `
+      <div class="note-section">
+        <h3>❤️ The Heart</h3>
+        <p>The heart is a <strong>double pump</strong>. The <strong>right side</strong> pumps deoxygenated blood to the lungs (pulmonary circulation); the <strong>left side</strong> pumps oxygenated blood to the body (systemic circulation).</p>
+        <ul>
+          <li><strong>Atria</strong> (upper chambers): receive blood from veins</li>
+          <li><strong>Ventricles</strong> (lower chambers): pump blood out into arteries</li>
+          <li><strong>Valves</strong>: atrioventricular (AV) valves between atria and ventricles; semi-lunar valves in arteries — prevent backflow</li>
+          <li>Left ventricle wall is <strong>thicker</strong> than right (pumps blood around whole body)</li>
+          <li>The <strong>coronary arteries</strong> supply the heart muscle with oxygenated blood</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🩸 Blood Components</h3>
+        <table class="notes-table">
+          <tr><th>Component</th><th>Description</th><th>Function</th></tr>
+          <tr><td><strong>Red blood cells</strong></td><td>No nucleus, biconcave, contains haemoglobin</td><td>Carry oxygen as oxyhaemoglobin</td></tr>
+          <tr><td><strong>White blood cells</strong></td><td>Nucleus present; phagocytes and lymphocytes</td><td>Defence against disease</td></tr>
+          <tr><td><strong>Platelets</strong></td><td>Cell fragments, no nucleus</td><td>Blood clotting (with fibrinogen → fibrin)</td></tr>
+          <tr><td><strong>Plasma</strong></td><td>Liquid (90% water)</td><td>Transports CO₂, urea, glucose, hormones, heat</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🔵 Blood Vessels</h3>
+        <table class="notes-table">
+          <tr><th>Vessel</th><th>Arteries</th><th>Veins</th><th>Capillaries</th></tr>
+          <tr><td>Direction</td><td>Away from heart</td><td>Towards heart</td><td>Between arteries/veins</td></tr>
+          <tr><td>Wall</td><td>Thick, elastic, muscular</td><td>Thin, less muscular</td><td>One cell thick</td></tr>
+          <tr><td>Valves</td><td>None (except at heart)</td><td>Yes</td><td>None</td></tr>
+          <tr><td>Pressure</td><td>High</td><td>Low</td><td>Very low</td></tr>
+          <tr><td>Lumen</td><td>Narrow</td><td>Wide</td><td>Very narrow</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🫁 Double Circulation</h3>
+        <p>Humans have a <strong>double circulatory system</strong>: blood passes through the heart twice for each complete circuit. This maintains high blood pressure to deliver oxygen efficiently.</p>
+        <ul>
+          <li><strong>Pulmonary circulation</strong>: right heart → lungs → left heart (oxygenated)</li>
+          <li><strong>Systemic circulation</strong>: left heart → body → right heart (deoxygenated)</li>
+        </ul>
+        <p><strong>Haemoglobin</strong>: O₂ + haemoglobin ⇌ oxyhaemoglobin (in lungs). Releases O₂ in tissues where pO₂ is low.</p>
+      </div>`,
+    cards: [
+      ["What are the four chambers of the heart?","Right atrium, right ventricle, left atrium, left ventricle"],
+      ["What is the function of the atrioventricular (AV) valves?","Prevent backflow of blood from ventricles to atria when ventricles contract"],
+      ["Why is the left ventricle wall thicker than the right?","Left ventricle pumps blood to the whole body (systemic circulation) — needs more force; right only pumps to lungs"],
+      ["What is the role of red blood cells?","Carry oxygen (as oxyhaemoglobin) from lungs to body tissues; contain haemoglobin; no nucleus"],
+      ["What is haemoglobin?","A red protein in red blood cells that combines reversibly with oxygen to form oxyhaemoglobin"],
+      ["What are the two types of white blood cell and their functions?","Phagocytes: engulf and destroy pathogens (phagocytosis). Lymphocytes: produce antibodies"],
+      ["What is the function of platelets?","Involved in blood clotting — form a plug and help convert fibrinogen to fibrin to seal wounds"],
+      ["What is plasma? What does it transport?","Yellow liquid (90% water); transports CO₂, urea, glucose, amino acids, hormones, heat"],
+      ["What are the three types of blood vessel?","Arteries (away from heart), veins (to heart), capillaries (between arteries and veins)"],
+      ["What features do arteries have? Why?","Thick muscular/elastic walls, narrow lumen, high blood pressure — to withstand the force of blood pumped from heart"],
+      ["What features do veins have? Why?","Thinner walls, wider lumen, valves — blood at lower pressure; valves prevent backflow"],
+      ["What are capillaries? Why are they one cell thick?","Tiny blood vessels connecting arteries to veins; one-cell-thick wall for short diffusion distance for exchange"],
+      ["What is the double circulation system?","Blood passes through the heart twice per circuit — once through pulmonary (lungs) and once through systemic (body) circulation"],
+      ["What happens to oxyhaemoglobin in body tissues?","It releases O₂ where pO₂ is low (respiring tissues) → O₂ diffuses into cells; haemoglobin returns to heart"],
+      ["What is the coronary artery? Why is it important?","Supplies the heart muscle itself with oxygenated blood; blockage causes heart attack (myocardial infarction)"],
+      ["What are semi-lunar valves? Where are they?","Valves at the base of the aorta and pulmonary artery — prevent blood flowing back into ventricles"],
+      ["What does the right atrium receive? From where?","Deoxygenated blood from the body via the vena cava"],
+      ["What does the left atrium receive? From where?","Oxygenated blood from the lungs via the pulmonary veins"],
+      ["Where does the aorta carry blood? Where does the pulmonary artery go?","Aorta: oxygenated blood from left ventricle to body. Pulmonary artery: deoxygenated blood from right ventricle to lungs"],
+      ["What causes a heart attack?","Blockage of coronary artery (e.g. by cholesterol plaque) → heart muscle starved of oxygen → dies"]
+    ]
+  },
+  {
+    id: 10,
+    title: "Pathogens and Immunity",
+    emoji: "🦠",
+    color: "#8b5cf6",
+    desc: "Disease transmission, immune response, vaccines and antibiotics",
+    notes: `
+      <div class="note-section">
+        <h3>🦠 Pathogens</h3>
+        <p>A <strong>pathogen</strong> is a microorganism that causes disease. Types include:</p>
+        <table class="notes-table">
+          <tr><th>Type</th><th>Examples</th><th>Diseases</th></tr>
+          <tr><td><strong>Bacteria</strong></td><td>Mycobacterium tuberculosis, Vibrio cholerae</td><td>TB, cholera, food poisoning</td></tr>
+          <tr><td><strong>Viruses</strong></td><td>HIV, influenza virus, SARS-CoV-2</td><td>AIDS, flu, COVID-19</td></tr>
+          <tr><td><strong>Fungi</strong></td><td>Tinea species</td><td>Athlete's foot, ringworm</td></tr>
+          <tr><td><strong>Protoctists</strong></td><td>Plasmodium</td><td>Malaria</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>📡 Transmission of Disease</h3>
+        <p>Diseases spread by:</p>
+        <ul>
+          <li><strong>Direct contact</strong>: touching infected person/surface (e.g. athlete's foot)</li>
+          <li><strong>Droplets</strong>: coughing/sneezing (e.g. flu, TB, COVID-19)</li>
+          <li><strong>Contaminated food/water</strong>: cholera, food poisoning</li>
+          <li><strong>Body fluids</strong>: HIV via blood, semen, breast milk</li>
+          <li><strong>Vectors</strong>: mosquito transmits Plasmodium (malaria)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🛡 The Immune System</h3>
+        <p><strong>Non-specific defences:</strong> Skin (barrier), mucus/cilia (traps pathogens in airways), stomach acid (kills bacteria), inflammatory response.</p>
+        <p><strong>Specific immune response:</strong></p>
+        <ul>
+          <li><strong>Phagocytes</strong>: engulf and destroy pathogens by phagocytosis (non-specific)</li>
+          <li><strong>Lymphocytes</strong>: produce specific <strong>antibodies</strong> that bind to antigens on pathogens</li>
+          <li><strong>Antibodies</strong>: proteins that bind to specific antigens → clump pathogens (agglutination) → easier for phagocytes to destroy</li>
+          <li><strong>Memory cells</strong>: remain after infection → faster, stronger response to the same pathogen in future (immunity)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>💉 Vaccines and Antibiotics</h3>
+        <p><strong>Vaccination</strong>: injecting a <strong>safe form of the pathogen</strong> (dead/weakened/antigens) → immune system produces antibodies and memory cells → person is immune without getting the disease.</p>
+        <p><strong>Antibiotics</strong>: kill or inhibit growth of bacteria (NOT viruses). Overuse leads to <strong>antibiotic resistance</strong> (natural selection of resistant bacteria).</p>
+        <p><strong>Antibiotic resistance</strong>: Random mutations → some bacteria naturally resistant → survive and reproduce → resistant strain becomes dominant. MRSA is an example.</p>
+        <div class="remember-box blue"><div class="remember-label">Key Distinction</div><p>Antibiotics work on bacteria NOT viruses. Antiviral drugs are used for viruses (e.g. antiretrovirals for HIV).</p></div>
+      </div>`,
+    cards: [
+      ["What is a pathogen?","A microorganism that causes disease — includes bacteria, viruses, fungi, and protoctists"],
+      ["Name 4 types of pathogen and give an example of each","Bacteria (TB), Viruses (HIV/flu), Fungi (Athlete's foot), Protoctists (Plasmodium → malaria)"],
+      ["How is malaria transmitted?","By the bite of an infected female Anopheles mosquito (vector) carrying the Plasmodium parasite"],
+      ["How is HIV transmitted?","Through infected body fluids: unprotected sex, shared needles, blood transfusions, breastfeeding"],
+      ["What is phagocytosis?","When phagocytes (white blood cells) engulf and digest pathogens — a non-specific defence"],
+      ["What are antibodies?","Specific proteins produced by lymphocytes that bind to antigens on pathogens, helping to destroy them"],
+      ["What are antigens?","Molecules (usually proteins) on the surface of pathogens that are recognised as foreign by the immune system"],
+      ["What are memory cells?","Long-lived lymphocytes that remain after an infection; enable a faster, stronger immune response on re-exposure"],
+      ["How do vaccines work?","Contain safe antigens (dead/weakened pathogen); stimulate immune system to produce antibodies and memory cells without causing disease"],
+      ["What are antibiotics? What can they treat?","Drugs that kill or inhibit bacteria — they do NOT work against viruses"],
+      ["How does antibiotic resistance arise?","Random mutations → some bacteria resistant → survive antibiotic treatment → reproduce → resistant strain spreads (natural selection)"],
+      ["What is MRSA?","Methicillin-resistant Staphylococcus aureus — a bacterium resistant to many antibiotics; dangerous in hospitals"],
+      ["What is the role of the skin in defence?","Physical barrier — prevents pathogens entering; sebaceous glands produce sebum (antibacterial)"],
+      ["How do cilia and mucus defend against pathogens?","Mucus traps pathogens and dust in the airway; cilia sweep mucus up to the throat where it is swallowed"],
+      ["What is the difference between a phagocyte and a lymphocyte?","Phagocytes: engulf all pathogens (non-specific). Lymphocytes: produce specific antibodies against one type of antigen"],
+      ["What is active immunity?","Long-lasting immunity from your OWN immune system producing antibodies — from infection or vaccination"],
+      ["What is passive immunity?","Short-term immunity from ANTIBODIES passed from another person (e.g. mother's antibodies via breastfeeding, or antitoxin injection)"],
+      ["How can cholera be prevented?","Clean water supply, good sanitation, proper food hygiene, vaccination, oral rehydration therapy for treatment"],
+      ["Why can't antibiotics treat viral infections?","Viruses have no cell wall and live inside host cells; antibiotics target bacterial structures not found in viruses"],
+      ["What is herd immunity?","When enough of a population is vaccinated/immune that the disease cannot spread easily, protecting unvaccinated individuals"]
+    ]
+  },
+  {
+    id: 11,
+    title: "Gas Exchange",
+    emoji: "🫁",
+    color: "#14b8a6",
+    desc: "Alveoli, lung structure, breathing mechanism and effects of smoking",
+    notes: `
+      <div class="note-section">
+        <h3>🫁 The Lungs and Gas Exchange Surface</h3>
+        <p>Gas exchange occurs in the <strong>alveoli</strong> (air sacs in the lungs). CO₂ is excreted and O₂ enters the blood.</p>
+        <p><strong>Adaptations of alveoli for efficient gas exchange:</strong></p>
+        <ul>
+          <li>Large total <strong>surface area</strong> (millions of alveoli — 70 m² in humans)</li>
+          <li><strong>One-cell-thick</strong> wall (short diffusion distance)</li>
+          <li>Moist lining (gases dissolve for diffusion)</li>
+          <li>Rich <strong>capillary network</strong> (steep concentration gradient maintained)</li>
+          <li>Constant ventilation (breathing) — maintains gradient</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🔄 Breathing Mechanism</h3>
+        <p>Breathing (ventilation) maintains concentration gradients for gas exchange:</p>
+        <p><strong>Inhalation (breathing in):</strong></p>
+        <ul>
+          <li>Diaphragm contracts → flattens</li>
+          <li>Intercostal muscles contract → ribs move up and out</li>
+          <li>Thorax volume increases → pressure decreases → air flows in</li>
+        </ul>
+        <p><strong>Exhalation (breathing out):</strong></p>
+        <ul>
+          <li>Diaphragm relaxes → domes up</li>
+          <li>Intercostal muscles relax → ribs move down and in</li>
+          <li>Thorax volume decreases → pressure increases → air flows out</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🚬 Effects of Smoking</h3>
+        <table class="notes-table">
+          <tr><th>Substance</th><th>Effect</th></tr>
+          <tr><td><strong>Nicotine</strong></td><td>Addictive; increases heart rate and blood pressure; increases risk of CVD</td></tr>
+          <tr><td><strong>Tar</strong></td><td>Contains carcinogens → lung cancer; paralyses cilia; coats alveoli → emphysema; stimulates excess mucus</td></tr>
+          <tr><td><strong>Carbon monoxide</strong></td><td>Binds irreversibly to haemoglobin → reduces oxygen carrying capacity → breathlessness, risk of heart attack</td></tr>
+        </table>
+        <p><strong>Emphysema</strong>: alveolar walls break down → reduced surface area → difficulty breathing, reduced gas exchange.</p>
+        <p><strong>Bronchitis (smoker's cough)</strong>: cilia damaged by tar → mucus accumulates → bacteria thrive → infection and persistent cough.</p>
+      </div>`,
+    cards: [
+      ["What gas exchange occurs at the alveoli?","O₂ diffuses from alveoli (high concentration) into blood; CO₂ diffuses from blood (high conc.) into alveoli"],
+      ["List 4 adaptations of alveoli for gas exchange","Large surface area, one-cell-thick wall (short diffusion distance), moist lining, dense capillary network"],
+      ["What happens to the diaphragm during inhalation?","Diaphragm contracts and flattens → increases thorax volume → decreases pressure → air flows in"],
+      ["What happens to the ribs during exhalation?","Intercostal muscles relax → ribs move down and in → thorax volume decreases → pressure increases → air flows out"],
+      ["What is the total surface area of human alveoli?","Approximately 70 m² — equivalent to a tennis court"],
+      ["How does tar in cigarette smoke cause lung cancer?","Tar contains carcinogens that cause mutations in lung epithelial cells, leading to uncontrolled cell division (cancer)"],
+      ["What does carbon monoxide from smoking do?","Binds irreversibly to haemoglobin (forming carboxyhaemoglobin), reducing blood's oxygen-carrying capacity"],
+      ["What is emphysema?","A lung disease where alveolar walls break down → reduced surface area → difficulty breathing and reduced gas exchange"],
+      ["How does tar cause bronchitis?","Tar paralyses cilia → mucus accumulates in airways → bacteria thrive → infection and persistent 'smoker's cough'"],
+      ["What is nicotine? What does it do?","Addictive chemical in tobacco → increases heart rate and blood pressure; is the addictive component of cigarettes"],
+      ["Why must the alveoli lining be moist?","Gases must dissolve in moisture before diffusing across the membrane into or out of the blood"],
+      ["What is tidal volume?","The volume of air breathed in or out in one normal breath (approximately 500 cm³)"],
+      ["What is vital capacity?","The maximum amount of air that can be breathed in and out in one breath"],
+      ["How does breathing maintain concentration gradients for gas exchange?","Constant ventilation replaces O₂ and removes CO₂, maintaining steep concentration gradients across alveolar walls"],
+      ["What is the role of the diaphragm?","A dome-shaped muscle below the lungs; contracts (flattens) during inhalation to increase lung volume"],
+      ["Name the airway pathway from nose to alveoli","Nasal cavity → trachea → bronchi → bronchioles → alveoli"],
+      ["What is the pleural membrane?","A double membrane surrounding each lung; pleural fluid between layers reduces friction during breathing"],
+      ["How does smoking increase the risk of cardiovascular disease?","Nicotine raises blood pressure; carbon monoxide reduces O₂ to heart muscle; tar chemicals damage artery walls"],
+      ["What happens to oxygen in the blood after gas exchange?","O₂ binds to haemoglobin in red blood cells → forms oxyhaemoglobin → transported to body tissues"],
+      ["Why is good ventilation (breathing rate) important for gas exchange?","Maintains high O₂ and low CO₂ in alveoli → steep concentration gradients → faster diffusion of gases"]
+    ]
+  },
+  {
+    id: 12,
+    title: "Respiration",
+    emoji: "⚡",
+    color: "#f97316",
+    desc: "Aerobic and anaerobic respiration, ATP and uses of energy",
+    notes: `
+      <div class="note-section">
+        <h3>⚡ Aerobic Respiration</h3>
+        <div class="key-term"><div class="term">Aerobic Respiration</div><div class="def">The process by which glucose is broken down using oxygen to release energy (ATP), producing carbon dioxide and water as waste products.</div></div>
+        <p><strong>Word equation:</strong> Glucose + oxygen → carbon dioxide + water (+ energy)</p>
+        <p><strong>Symbol equation:</strong> C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (+ ATP)</p>
+        <p>Aerobic respiration occurs in the <strong>mitochondria</strong>. It releases approximately <strong>2870 kJ/mol</strong> of energy from glucose — much more than anaerobic.</p>
+      </div>
+      <div class="note-section">
+        <h3>🏃 Anaerobic Respiration</h3>
+        <p>Occurs when oxygen supply is insufficient. Partial breakdown of glucose — less energy released.</p>
+        <p><strong>In animals and bacteria:</strong> Glucose → lactic acid (+ small amount of energy)</p>
+        <p><strong>In yeast and plants:</strong> Glucose → ethanol + CO₂ (+ small amount of energy)</p>
+        <p><strong>Oxygen debt</strong>: After anaerobic exercise, extra O₂ is needed to oxidise lactic acid → CO₂ + H₂O. This is why we breathe heavily after exercise.</p>
+        <p>Lactic acid accumulation causes <strong>muscle fatigue</strong> and cramp.</p>
+      </div>
+      <div class="note-section">
+        <h3>🔬 Comparing Aerobic and Anaerobic</h3>
+        <table class="notes-table">
+          <tr><th>Feature</th><th>Aerobic</th><th>Anaerobic</th></tr>
+          <tr><td>Oxygen needed?</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Energy released</td><td>Much more (≈38 ATP)</td><td>Much less (≈2 ATP)</td></tr>
+          <tr><td>Products</td><td>CO₂ + H₂O</td><td>Lactic acid (animals) OR ethanol + CO₂ (yeast)</td></tr>
+          <tr><td>Location</td><td>Mitochondria</td><td>Cytoplasm</td></tr>
+          <tr><td>Duration</td><td>Sustained exercise</td><td>Short intense bursts</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>💡 Uses of Energy from Respiration</h3>
+        <ul>
+          <li><strong>Muscle contraction</strong> — movement</li>
+          <li><strong>Active transport</strong> — moving ions against concentration gradients</li>
+          <li><strong>Protein synthesis</strong> — building proteins at ribosomes</li>
+          <li><strong>Cell division</strong> — growth and repair</li>
+          <li><strong>Maintaining body temperature</strong> (warm-blooded animals)</li>
+        </ul>
+        <div class="remember-box"><div class="remember-label">Fermentation</div><p>Yeast anaerobic respiration (fermentation) is used in brewing (ethanol production) and bread-making (CO₂ makes dough rise).</p></div>
+      </div>`,
+    cards: [
+      ["Write the word equation for aerobic respiration","Glucose + oxygen → carbon dioxide + water (+ energy released as ATP)"],
+      ["Write the symbol equation for aerobic respiration","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (+ ATP energy)"],
+      ["Where does aerobic respiration take place in the cell?","In the mitochondria — this is why cells with high energy demand (e.g. muscle cells) have many mitochondria"],
+      ["Write the equation for anaerobic respiration in animals","Glucose → lactic acid (+ small amount of energy)"],
+      ["Write the equation for anaerobic respiration in yeast","Glucose → ethanol + carbon dioxide (+ small amount of energy)"],
+      ["Why does anaerobic respiration release less energy than aerobic?","Glucose is only partially broken down in anaerobic respiration — not completely oxidised to CO₂ and H₂O"],
+      ["What is oxygen debt?","The extra oxygen needed after anaerobic exercise to oxidise accumulated lactic acid to CO₂ and water"],
+      ["What causes muscle fatigue/cramp?","Build-up of lactic acid in muscles during anaerobic respiration"],
+      ["Where does anaerobic respiration take place?","In the cytoplasm (not mitochondria)"],
+      ["What is fermentation?","Anaerobic respiration in yeast (and some bacteria) producing ethanol and CO₂"],
+      ["Give two uses of yeast fermentation in industry","Brewing alcohol (wine/beer) and bread-making (CO₂ from yeast makes dough rise)"],
+      ["Name 5 uses of energy released from respiration","Muscle contraction, active transport, protein synthesis, cell division, maintaining body temperature"],
+      ["What is ATP?","Adenosine triphosphate — the immediate energy currency of the cell; energy stored and released from ATP"],
+      ["How does exercise affect breathing rate and depth?","Increases both rate and depth of breathing — to supply more O₂ and remove CO₂ faster"],
+      ["What is the respiratory substrate?","The molecule broken down during respiration — usually glucose, but can also be fats and proteins"],
+      ["How does respiration differ from breathing?","Breathing = ventilation of lungs (physical process). Respiration = chemical process in cells releasing energy from glucose"],
+      ["Why do athletes breathe heavily after a sprint?","To repay oxygen debt — oxidise lactic acid accumulated during anaerobic respiration"],
+      ["What is the difference between aerobic and anaerobic in terms of oxygen?","Aerobic requires oxygen; anaerobic does not (anaerobic = 'without air')"],
+      ["What happens to ethanol produced by yeast in bread making?","Evaporates during baking — only the CO₂ (which makes dough rise) remains relevant"],
+      ["Why do muscle cells have many mitochondria?","Muscle cells need lots of ATP for contraction — many mitochondria provide maximum aerobic respiration capacity"]
+    ]
+  },
+  {
+    id: 13,
+    title: "Excretion in Humans",
+    emoji: "🫘",
+    color: "#6366f1",
+    desc: "Kidneys, nephron, filtration, reabsorption and osmoregulation",
+    notes: `
+      <div class="note-section">
+        <h3>🔬 Excretion</h3>
+        <div class="key-term"><div class="term">Excretion</div><div class="def">The removal from the body of waste products of metabolism (chemical reactions in cells). Does NOT include egestion (removing undigested food).</div></div>
+        <p>Main excretory products:</p>
+        <ul>
+          <li><strong>Carbon dioxide</strong> — waste from respiration; excreted via lungs</li>
+          <li><strong>Urea</strong> — made in liver from excess amino acids (deamination); excreted by kidneys in urine</li>
+          <li><strong>Water</strong> — produced in respiration; excreted via kidneys, lungs, sweat</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🫘 Kidney Structure and Function</h3>
+        <p>The kidneys filter blood and produce urine. Each kidney contains about <strong>1 million nephrons</strong>.</p>
+        <p><strong>Urine formation — 3 stages:</strong></p>
+        <ul>
+          <li><strong>1. Ultrafiltration</strong>: Blood filtered under high pressure in the <em>glomerulus</em> (knot of capillaries in the Bowman's capsule). Small molecules (water, glucose, urea, ions) enter the tubule. Large molecules (proteins, blood cells) stay in blood.</li>
+          <li><strong>2. Selective reabsorption</strong>: Useful substances reabsorbed back into blood: ALL glucose (active transport), water (osmosis), some ions. Urea stays in tubule.</li>
+          <li><strong>3. Osmoregulation</strong>: Amount of water reabsorbed controlled by ADH to regulate blood water potential.</li>
+        </ul>
+        <p>Urine = water + urea + excess ions + no glucose (unless diabetic)</p>
+      </div>
+      <div class="note-section">
+        <h3>💧 Osmoregulation and ADH</h3>
+        <p><strong>Osmoregulation</strong>: regulation of water content of blood (and body fluids).</p>
+        <ul>
+          <li>Blood too concentrated (low water potential) → hypothalamus detects → pituitary releases more <strong>ADH</strong> → kidney tubule walls more permeable → more water reabsorbed → concentrated urine (small volume)</li>
+          <li>Blood too dilute (high water potential) → less ADH released → less water reabsorbed → dilute urine (large volume)</li>
+        </ul>
+        <p>This is a <strong>negative feedback</strong> system — the response counteracts the change.</p>
+        <div class="remember-box"><div class="remember-label">ADH</div><p>ADH = Anti-Diuretic Hormone. Made in hypothalamus, stored/released by pituitary gland. Acts on collecting duct and distal tubule of nephron.</p></div>
+      </div>`,
+    cards: [
+      ["Define excretion","The removal from the body of METABOLIC WASTE products (e.g. CO₂, urea) — not the same as egestion"],
+      ["Where is urea produced? From what?","In the liver — from the deamination (breakdown) of excess amino acids"],
+      ["What is the nephron?","The functional unit of the kidney — each kidney contains ~1 million nephrons; filters blood to make urine"],
+      ["What is ultrafiltration?","Filtration of blood under high pressure in the Bowman's capsule/glomerulus — small molecules pass into tubule"],
+      ["What molecules pass into the kidney tubule during ultrafiltration?","Water, glucose, urea, mineral ions — large molecules (proteins, blood cells) remain in blood"],
+      ["What is selective reabsorption?","The process by which useful substances (glucose, water, some ions) are reabsorbed back into the blood from the nephron tubule"],
+      ["How is all glucose reabsorbed in the kidney?","By active transport in the proximal convoluted tubule — requires ATP and carrier proteins"],
+      ["What is osmoregulation?","The regulation of water content and salt balance in the body fluids (blood)"],
+      ["What does ADH stand for? What does it do?","Anti-Diuretic Hormone — makes collecting duct more permeable to water → more water reabsorbed → concentrated urine"],
+      ["What triggers more ADH release?","When blood water potential falls (blood too concentrated) — detected by osmoreceptors in the hypothalamus"],
+      ["What happens to urine volume when ADH levels are high?","Small volume of concentrated urine — more water reabsorbed back into blood"],
+      ["What is the composition of urine?","Water, urea, excess mineral ions — no glucose (if kidneys and blood sugar are normal)"],
+      ["What is deamination?","The breakdown of excess amino acids in the liver — amino group removed → ammonia → converted to urea"],
+      ["What is negative feedback?","A control mechanism where the response to a change counteracts that change, returning conditions to normal"],
+      ["What happens if the kidneys fail?","Urea and toxins build up in blood (renal failure) → dialysis or kidney transplant needed"],
+      ["What is dialysis?","A process that artificially filters blood using a machine — removes urea and excess ions while returning useful substances"],
+      ["Why is glucose NOT normally found in urine?","All glucose is reabsorbed by active transport in the nephron tubule before urine is excreted"],
+      ["What might glucose in urine indicate?","Could indicate diabetes mellitus — blood glucose is so high that not all of it can be reabsorbed"],
+      ["What are the three waste products excreted by the body?","CO₂ (via lungs), urea (via kidneys in urine), excess water and salts (via kidneys and sweat glands)"],
+      ["What is the glomerulus?","A knot of capillaries inside the Bowman's capsule where high-pressure filtration of blood occurs"]
+    ]
+  },
+  {
+    id: 14,
+    title: "Coordination and Response",
+    emoji: "🧠",
+    color: "#84cc16",
+    desc: "Nervous system, reflex arc, hormones, the eye and homeostasis",
+    notes: `
+      <div class="note-section">
+        <h3>🧠 The Nervous System</h3>
+        <p>The nervous system coordinates responses to stimuli. It consists of:</p>
+        <ul>
+          <li><strong>Central Nervous System (CNS)</strong>: brain + spinal cord</li>
+          <li><strong>Peripheral Nervous System</strong>: sensory nerves (receptor → CNS) and motor nerves (CNS → effector)</li>
+        </ul>
+        <p><strong>Neurones (nerve cells):</strong></p>
+        <ul>
+          <li><strong>Sensory neurone</strong>: carries impulses from receptor to CNS</li>
+          <li><strong>Relay neurone</strong>: connects sensory to motor neurone in CNS</li>
+          <li><strong>Motor neurone</strong>: carries impulses from CNS to effector (muscle or gland)</li>
+        </ul>
+        <p>Impulses cross <strong>synapses</strong> (gaps between neurones) via neurotransmitter chemicals.</p>
+      </div>
+      <div class="note-section">
+        <h3>⚡ Reflex Arc</h3>
+        <p>A reflex action is a <strong>rapid, automatic, involuntary response</strong> to a stimulus that does not involve the brain.</p>
+        <p>Pathway: <strong>Receptor → Sensory neurone → Relay neurone (spinal cord) → Motor neurone → Effector</strong></p>
+        <p>Reflexes protect the body (e.g. withdrawing hand from heat, blinking, pupil dilation/constriction).</p>
+      </div>
+      <div class="note-section">
+        <h3>👁 The Eye</h3>
+        <table class="notes-table">
+          <tr><th>Structure</th><th>Function</th></tr>
+          <tr><td>Cornea</td><td>Transparent; refracts (bends) most light into eye</td></tr>
+          <tr><td>Iris</td><td>Coloured ring; controls pupil size (regulates light)</td></tr>
+          <tr><td>Pupil</td><td>Opening; size changed by iris muscles</td></tr>
+          <tr><td>Lens</td><td>Fine-focuses light onto retina; changes shape (accommodation)</td></tr>
+          <tr><td>Retina</td><td>Contains rod cells (dim light/black&white) and cone cells (colour/bright)</td></tr>
+          <tr><td>Optic nerve</td><td>Carries impulses from retina to brain</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🧪 Hormonal System</h3>
+        <p>Hormones are chemical messengers secreted by <strong>endocrine glands</strong> into the blood; they travel to <strong>target organs</strong>.</p>
+        <table class="notes-table">
+          <tr><th>Hormone</th><th>Gland</th><th>Function</th></tr>
+          <tr><td>Insulin</td><td>Pancreas (β cells)</td><td>Lowers blood glucose — promotes glycogen storage</td></tr>
+          <tr><td>Glucagon</td><td>Pancreas (α cells)</td><td>Raises blood glucose — promotes glycogen breakdown</td></tr>
+          <tr><td>Adrenaline</td><td>Adrenal glands</td><td>'Fight or flight' — raises heart rate, blood glucose</td></tr>
+          <tr><td>ADH</td><td>Pituitary gland</td><td>Water reabsorption in kidneys</td></tr>
+          <tr><td>Oestrogen</td><td>Ovaries</td><td>Female development, menstrual cycle</td></tr>
+          <tr><td>Testosterone</td><td>Testes</td><td>Male development, sperm production</td></tr>
+        </table>
+        <p><strong>Blood glucose regulation (homeostasis):</strong> After meal → glucose rises → insulin released → cells absorb glucose → glycogen stored → levels fall. If too low → glucagon → glycogen → glucose released. Negative feedback!</p>
+      </div>`,
+    cards: [
+      ["What is the central nervous system (CNS)?","The brain and spinal cord — the control centre of the nervous system"],
+      ["Name the three types of neurone and their roles","Sensory: receptor→CNS. Relay: within CNS. Motor: CNS→effector (muscle/gland)"],
+      ["What is a synapse?","A gap between two neurones; impulses cross via neurotransmitter chemicals released by the presynaptic neurone"],
+      ["What is a reflex action?","A rapid, automatic, involuntary response to a stimulus that bypasses the conscious brain"],
+      ["Write the reflex arc pathway in order","Receptor → Sensory neurone → Relay neurone (in spinal cord) → Motor neurone → Effector"],
+      ["Give two examples of reflex actions","Withdrawing hand from pain; pupil constriction in bright light; blinking; knee-jerk reflex"],
+      ["What is the function of the cornea?","Refracts (bends) the most light into the eye — transparent, fixed curvature"],
+      ["What is the function of the iris?","Controls the size of the pupil to regulate the amount of light entering the eye"],
+      ["What is accommodation in the eye?","The ability of the lens to change shape (thickness) to focus on near or distant objects"],
+      ["What do rod cells and cone cells do?","Rod cells: detect light intensity (dim light/black & white). Cone cells: detect colour (in bright light)"],
+      ["What does insulin do? Which cells produce it?","Lowers blood glucose → stimulates liver and muscle cells to convert glucose to glycogen; produced by β cells of pancreas"],
+      ["What does glucagon do?","Raises blood glucose → stimulates liver to break down glycogen into glucose (glycogenolysis)"],
+      ["What is homeostasis?","The maintenance of a constant internal environment (e.g. body temperature, blood glucose, water content)"],
+      ["What is negative feedback in blood glucose control?","A rise in blood glucose triggers insulin → lowers glucose back to normal; a fall triggers glucagon → raises glucose back"],
+      ["What is diabetes mellitus (Type 1)?","Pancreas doesn't produce enough insulin → blood glucose rises dangerously; treated with insulin injections"],
+      ["What is Type 2 diabetes?","Body cells become resistant to insulin (don't respond properly); linked to obesity; managed with diet and exercise"],
+      ["What does adrenaline do?","'Fight or flight' hormone: increases heart rate, diverts blood to muscles, raises blood glucose levels"],
+      ["What is a hormone? How is it different from a nerve impulse?","Chemical messenger in blood — slower, longer-lasting. Nerve impulse: faster, short-lived, specific pathway"],
+      ["What happens to the pupil in bright light? Which muscles act?","Pupil constricts — circular (sphincter) muscles contract; radial muscles relax"],
+      ["What happens to the pupil in dim light?","Pupil dilates — radial muscles contract; circular muscles relax — allows more light in"]
+    ]
+  },
+  {
+    id: 15,
+    title: "Drugs",
+    emoji: "💊",
+    color: "#ef4444",
+    desc: "Types of drugs, effects on the body, antibiotic resistance and addiction",
+    notes: `
+      <div class="note-section">
+        <h3>💊 Types of Drugs</h3>
+        <div class="key-term"><div class="term">Drug</div><div class="def">Any chemical substance that alters the way the body or mind functions.</div></div>
+        <table class="notes-table">
+          <tr><th>Drug type</th><th>Effect</th><th>Examples</th></tr>
+          <tr><td><strong>Depressants</strong></td><td>Slow down CNS activity; reduce reaction time</td><td>Alcohol, sedatives, heroin</td></tr>
+          <tr><td><strong>Stimulants</strong></td><td>Speed up CNS activity; increase alertness</td><td>Caffeine, nicotine, cocaine, ecstasy</td></tr>
+          <tr><td><strong>Painkillers</strong></td><td>Block pain signals</td><td>Aspirin, paracetamol, morphine</td></tr>
+          <tr><td><strong>Hallucinogens</strong></td><td>Alter perception, cause hallucinations</td><td>Cannabis (partially), LSD</td></tr>
+          <tr><td><strong>Performance-enhancing</strong></td><td>Improve athletic performance</td><td>Anabolic steroids, EPO</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🍺 Alcohol</h3>
+        <p><strong>Short-term effects:</strong> Impaired judgement, slowed reactions, reduced coordination, blurred vision, over-confidence.</p>
+        <p><strong>Long-term effects:</strong></p>
+        <ul>
+          <li><strong>Liver damage</strong>: alcohol metabolised in liver → toxic products → cirrhosis (liver disease)</li>
+          <li>Brain damage (memory loss)</li>
+          <li>Increased risk of cancers (mouth, throat, liver)</li>
+          <li>Addiction (dependence)</li>
+          <li>Cardiovascular disease</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🚬 Heroin and Cannabis</h3>
+        <p><strong>Heroin</strong>: opioid depressant; highly addictive; painkiller; withdrawal symptoms severe. IV use → risk of HIV/hepatitis C (shared needles).</p>
+        <p><strong>Cannabis</strong>: contains THC — causes relaxation, altered perception; long-term use linked to mental health issues (psychosis, schizophrenia); can cause respiratory problems if smoked.</p>
+      </div>
+      <div class="note-section">
+        <h3>🦠 Antibiotic Resistance</h3>
+        <p>Overuse of antibiotics has led to the evolution of resistant bacteria through <strong>natural selection</strong>:</p>
+        <ul>
+          <li>Random mutations → some bacteria naturally resistant</li>
+          <li>Antibiotics kill non-resistant bacteria</li>
+          <li>Resistant bacteria survive and reproduce → resistant strain dominates</li>
+          <li>Resistance genes passed on (vertically and via plasmids horizontally)</li>
+        </ul>
+        <p><strong>To slow resistance:</strong> Complete full antibiotic course; don't use antibiotics for viral infections; doctors prescribe carefully; develop new antibiotics.</p>
+        <div class="remember-box"><div class="remember-label">MRSA</div><p>Methicillin-Resistant Staphylococcus aureus — a bacterium resistant to many antibiotics; major problem in hospitals.</p></div>
+      </div>`,
+    cards: [
+      ["What is a drug?","Any chemical substance that changes how the body or mind works — can be medicinal or recreational"],
+      ["What are depressants? Give two examples","Drugs that slow down CNS activity — examples: alcohol, heroin, sedatives"],
+      ["What are stimulants? Give two examples","Drugs that speed up CNS activity — examples: caffeine, nicotine, cocaine, ecstasy"],
+      ["What are the short-term effects of alcohol?","Impaired judgement, slowed reactions, reduced coordination, blurred vision, over-confidence"],
+      ["What long-term effects does alcohol have on the liver?","Alcohol is metabolised in the liver; toxic products accumulate → liver cirrhosis (scarring and failure)"],
+      ["What is heroin? What type of drug is it?","Heroin is an opioid depressant — highly addictive painkiller; causes euphoria then severe withdrawal symptoms"],
+      ["Why does sharing needles to inject heroin increase disease risk?","Shared needles can spread blood-borne viruses like HIV and hepatitis C between users"],
+      ["What are the effects of cannabis?","Relaxation, altered perception, slowed reactions; long-term use linked to psychosis/schizophrenia risk"],
+      ["What is antibiotic resistance?","When bacteria evolve to survive antibiotic treatment through natural selection of resistant mutations"],
+      ["Describe how antibiotic resistance develops by natural selection","Random mutation → resistant bacteria → antibiotics kill non-resistant ones → resistant survive and reproduce → resistant strain spreads"],
+      ["Why should you complete a full antibiotic course?","Stopping early leaves some (more resistant) bacteria alive → they reproduce → resistance develops faster"],
+      ["Why can't antibiotics treat viral infections?","Viruses lack cell walls and use host cell machinery — antibiotics target bacterial structures only"],
+      ["What is MRSA?","Methicillin-Resistant Staphylococcus aureus — a bacterium resistant to many antibiotics; dangerous hospital pathogen"],
+      ["What is addiction (dependence)?","When the body relies on a drug to function normally; stopping causes withdrawal symptoms"],
+      ["What are withdrawal symptoms?","Physical and psychological symptoms (e.g. nausea, sweating, anxiety) when an addictive drug is stopped"],
+      ["What are anabolic steroids?","Performance-enhancing drugs that mimic testosterone → increase muscle mass; banned in sport; health risks include liver damage"],
+      ["How does alcohol affect reaction time?","Alcohol is a CNS depressant → slows nerve transmission → longer reaction time → dangerous when driving"],
+      ["What are painkillers? How do they work?","Block pain signals at synapses — e.g. aspirin, morphine inhibit pain transmission in the nervous system"],
+      ["What is the difference between physical and psychological dependence?","Physical: body needs drug to function (withdrawal symptoms). Psychological: mental craving for drug's effects"],
+      ["Why is it important to take prescribed antibiotics correctly?","Incorrect use (wrong dose, stopping early) promotes resistance; ensures infection is fully cleared"]
+    ]
+  },
+  {
+    id: 16,
+    title: "Reproduction",
+    emoji: "🧬",
+    color: "#f472b6",
+    desc: "Sexual and asexual reproduction, the menstrual cycle, fertilisation and STIs",
+    notes: `
+      <div class="note-section">
+        <h3>🔄 Sexual vs Asexual Reproduction</h3>
+        <table class="notes-table">
+          <tr><th>Feature</th><th>Sexual</th><th>Asexual</th></tr>
+          <tr><td>Gametes needed?</td><td>Yes (sperm + egg)</td><td>No</td></tr>
+          <tr><td>Number of parents</td><td>Two</td><td>One</td></tr>
+          <tr><td>Genetic variation</td><td>Yes (offspring are different)</td><td>No (clones — genetically identical)</td></tr>
+          <tr><td>Process</td><td>Fertilisation (fusion of gametes)</td><td>Mitosis</td></tr>
+          <tr><td>Examples</td><td>Most animals, most plants</td><td>Bacteria, hydra, runners in strawberry</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🌸 Human Reproductive System</h3>
+        <p><strong>Male:</strong> Testes produce sperm and testosterone; epididymis stores sperm; vas deferens carries sperm; seminal vesicles produce fluid; urethra carries semen out.</p>
+        <p><strong>Female:</strong> Ovaries produce eggs and oestrogen/progesterone; oviducts (fallopian tubes) carry eggs to uterus; uterus: where embryo implants; cervix: muscular ring; vagina: birth canal.</p>
+      </div>
+      <div class="note-section">
+        <h3>📅 Menstrual Cycle (~28 days)</h3>
+        <ul>
+          <li><strong>Days 1–5</strong>: Menstruation — uterus lining breaks down (period)</li>
+          <li><strong>Days 6–13</strong>: Oestrogen causes uterus lining to rebuild (proliferative phase)</li>
+          <li><strong>Day 14</strong>: Ovulation — egg released from ovary</li>
+          <li><strong>Days 15–28</strong>: Progesterone maintains thick uterus lining (in case of implantation); if no fertilisation → lining breaks down → menstruation begins again</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🤰 Fertilisation and Pregnancy</h3>
+        <p>Fertilisation occurs in the oviduct. Sperm penetrates egg → zygote formed → divides → embryo travels to uterus → implants in uterine wall.</p>
+        <p>The <strong>placenta</strong>: allows exchange of substances between mother and fetus (O₂, glucose, antibodies to fetus; CO₂, urea back to mother) without mixing blood.</p>
+        <p><strong>Contraception:</strong> Condom (barrier + STI prevention), pill (hormonal — prevents ovulation), IUD, diaphragm.</p>
+        <p><strong>STIs:</strong> Chlamydia (bacterial — antibiotics), HIV/AIDS (viral — antiretrovirals), gonorrhoea (bacterial). Prevention: condoms, regular testing.</p>
+      </div>`,
+    cards: [
+      ["What is sexual reproduction?","Involves fusion of two gametes (sperm + egg) from two parents → fertilisation → offspring with genetic variation"],
+      ["What is asexual reproduction?","Reproduction involving ONE parent, no gametes, uses mitosis → genetically identical offspring (clones)"],
+      ["What is fertilisation?","The fusion of a male gamete (sperm) with a female gamete (egg) to form a zygote"],
+      ["When does ovulation occur in the menstrual cycle?","Around day 14 — an egg is released from a follicle in the ovary"],
+      ["What does oestrogen do in the menstrual cycle?","Causes the uterus lining to thicken and rebuild after menstruation (days 6–14); triggers LH surge → ovulation"],
+      ["What does progesterone do in the menstrual cycle?","Maintains the thick uterus lining after ovulation (days 15-28) to prepare for implantation"],
+      ["What happens if fertilisation does NOT occur?","Progesterone falls → uterus lining breaks down → menstruation begins (day 1 of next cycle)"],
+      ["Where does fertilisation take place?","In the oviduct (fallopian tube)"],
+      ["What is the function of the placenta?","Allows exchange of O₂, glucose, antibodies (to fetus) and CO₂, urea (back to mother) WITHOUT mixing blood"],
+      ["What is the umbilical cord?","Contains blood vessels connecting the fetus to the placenta — carries O₂ and nutrients to fetus, waste away"],
+      ["Give 3 methods of contraception","Condom (barrier method), contraceptive pill (hormonal), IUD (intrauterine device), diaphragm, abstinence"],
+      ["What are STIs? Give two examples","Sexually transmitted infections — Chlamydia (bacterial), HIV (viral), gonorrhoea (bacterial), syphilis"],
+      ["How can STIs be prevented?","Using condoms (barrier method), regular STI testing, limiting sexual partners, vaccination (e.g. HPV vaccine)"],
+      ["What is the difference between internal and external fertilisation?","Internal: sperm meets egg inside female body (mammals, birds, reptiles). External: gametes released into water (fish, amphibians)"],
+      ["What is the role of the testes?","Produce sperm (spermatogenesis) and secrete testosterone hormone"],
+      ["What are the advantages of sexual reproduction?","Produces genetic variation → greater ability to adapt to changing environments → better survival"],
+      ["What are the advantages of asexual reproduction?","Fast, requires only one parent, all offspring survive, useful when environment is stable"],
+      ["What is implantation?","When the embryo (blastocyst) embeds into the thickened uterine wall — usually about 6-7 days after fertilisation"],
+      ["What is the amniotic sac?","Membrane filled with amniotic fluid that surrounds and protects the fetus during pregnancy from physical damage"],
+      ["What happens to a zygote after fertilisation?","Undergoes mitotic cell divisions → forms embryo → travels down oviduct → implants in uterus wall → develops into fetus"]
+    ]
+  },
+  {
+    id: 17,
+    title: "Inheritance",
+    emoji: "🧬",
+    color: "#3b82f6",
+    desc: "DNA, genes, alleles, Punnett squares, codominance and sex determination",
+    notes: `
+      <div class="note-section">
+        <h3>🔬 Key Terms in Genetics</h3>
+        <table class="notes-table">
+          <tr><th>Term</th><th>Definition</th></tr>
+          <tr><td><strong>Gene</strong></td><td>A section of DNA that codes for a specific protein (trait)</td></tr>
+          <tr><td><strong>Allele</strong></td><td>An alternative version of a gene (e.g. T for tall, t for short)</td></tr>
+          <tr><td><strong>Dominant</strong></td><td>Allele expressed even when one copy present (capital letter)</td></tr>
+          <tr><td><strong>Recessive</strong></td><td>Allele only expressed when two copies present (lowercase)</td></tr>
+          <tr><td><strong>Homozygous</strong></td><td>Two identical alleles (TT or tt)</td></tr>
+          <tr><td><strong>Heterozygous</strong></td><td>Two different alleles (Tt)</td></tr>
+          <tr><td><strong>Genotype</strong></td><td>The alleles present (e.g. Tt)</td></tr>
+          <tr><td><strong>Phenotype</strong></td><td>The observable characteristic (e.g. tall)</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>📊 Punnett Squares</h3>
+        <p>Punnett squares show the possible genotypes of offspring from a cross. Example: Monohybrid cross for height (T=tall dominant, t=short recessive):</p>
+        <p>Tall (Tt) × Tall (Tt) → offspring: 1TT : 2Tt : 1tt → <strong>3:1 ratio</strong> tall:short phenotype</p>
+        <p>Heterozygous parent (Tt) × recessive (tt): → 1Tt : 1tt = <strong>1:1 ratio</strong></p>
+      </div>
+      <div class="note-section">
+        <h3>🔴 Codominance</h3>
+        <p>When BOTH alleles are expressed in the heterozygote (neither is dominant/recessive).</p>
+        <p><strong>Example — ABO blood groups:</strong> I^A and I^B are codominant; i is recessive. I^A I^B → blood group AB (both A and B antigens expressed).</p>
+        <p><strong>Sickle cell anaemia</strong>: Hb^A Hb^S → heterozygote has sickle cell TRAIT (some normal, some sickle cells) — partial protection against malaria.</p>
+      </div>
+      <div class="note-section">
+        <h3>⚥ Sex Determination</h3>
+        <p>In humans, sex is determined by sex chromosomes: <strong>XX = female; XY = male</strong>.</p>
+        <p>All eggs carry X chromosome. Sperm carry either X or Y. So the father determines the sex of the child.</p>
+        <p><strong>Sex-linked inheritance:</strong> Genes on the X chromosome (e.g. haemophilia, colour blindness). Males (XY) only have ONE copy — if they inherit the recessive allele, they show the condition (more common in males).</p>
+      </div>`,
+    cards: [
+      ["What is a gene?","A section of DNA on a chromosome that codes for a specific protein (and thus a characteristic)"],
+      ["What is an allele?","An alternative version of a gene — occupies the same position (locus) on a chromosome"],
+      ["What is the difference between dominant and recessive?","Dominant: expressed when one copy present. Recessive: only expressed when TWO copies present (homozygous recessive)"],
+      ["What is the difference between genotype and phenotype?","Genotype: the alleles an organism carries (e.g. Tt). Phenotype: the observable characteristic (e.g. tall)"],
+      ["What does homozygous mean? Give an example","Two identical alleles — e.g. TT (homozygous dominant) or tt (homozygous recessive)"],
+      ["What does heterozygous mean? Give an example","Two different alleles — e.g. Tt (one dominant, one recessive)"],
+      ["What ratio of offspring is expected from a monohybrid cross between two heterozygous parents?","3:1 ratio — 3 dominant phenotype : 1 recessive phenotype"],
+      ["What ratio comes from a heterozygous × homozygous recessive cross?","1:1 ratio — 1 heterozygous (dominant phenotype) : 1 homozygous recessive (recessive phenotype)"],
+      ["What is codominance? Give an example","Both alleles expressed in heterozygote — e.g. blood group AB (I^A I^B) — both A and B antigens present"],
+      ["What are the sex chromosomes in males and females?","Female: XX; Male: XY — sex determined by the sperm (which carries X or Y)"],
+      ["What is a sex-linked gene?","A gene located on the X chromosome — males (XY) only have ONE copy so more likely to show recessive sex-linked conditions"],
+      ["Give two examples of sex-linked conditions","Haemophilia (inability to clot blood) and red-green colour blindness — both X-linked recessive"],
+      ["Why are sex-linked conditions more common in males?","Males only have one X chromosome — if they carry the recessive allele they show the condition (no second X to mask it)"],
+      ["What is sickle cell anaemia? How is it inherited?","A disease where red blood cells are sickle-shaped → block blood vessels. Autosomal recessive — caused by a mutation in haemoglobin gene"],
+      ["What is a carrier?","An individual who is heterozygous for a recessive allele — they don't show the condition but can pass it to offspring"],
+      ["What is DNA made of?","Deoxyribonucleic acid — a double helix made of two strands of nucleotides (base + sugar + phosphate)"],
+      ["What is a chromosome?","A coiled structure of DNA in the cell nucleus; humans have 46 chromosomes (23 pairs) in body cells"],
+      ["What is meant by a monohybrid cross?","A genetic cross examining the inheritance of ONE gene with two alleles"],
+      ["What is a test cross (back cross)?","Cross between an organism of unknown genotype with a homozygous recessive individual — reveals if unknown is TT or Tt"],
+      ["What is the ABO blood group system?","Blood groups A, B, AB, O determined by three alleles (I^A, I^B, i) — A and B are codominant; O (i) is recessive"]
+    ]
+  },
+  {
+    id: 18,
+    title: "Variation and Natural Selection",
+    emoji: "🦋",
+    color: "#a3e635",
+    desc: "Continuous and discontinuous variation, natural selection and evolution",
+    notes: `
+      <div class="note-section">
+        <h3>📊 Types of Variation</h3>
+        <table class="notes-table">
+          <tr><th>Feature</th><th>Continuous variation</th><th>Discontinuous variation</th></tr>
+          <tr><td>Description</td><td>Range of values with no distinct categories</td><td>Distinct, separate categories</td></tr>
+          <tr><td>Graph type</td><td>Normal distribution (bell curve)</td><td>Bar chart (no intermediate values)</td></tr>
+          <tr><td>Examples</td><td>Height, mass, skin colour, foot size</td><td>Blood group, sex, tongue rolling, attached/free earlobes</td></tr>
+          <tr><td>Controlled by</td><td>Many genes + environment</td><td>Single gene (usually)</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🧬 Causes of Variation</h3>
+        <ul>
+          <li><strong>Genetic</strong>: differences in DNA/genes (mutations, sexual reproduction, crossing over during meiosis)</li>
+          <li><strong>Environmental</strong>: differences due to conditions (diet, sunlight/skin colour, exercise, language spoken)</li>
+          <li><strong>Both</strong>: most characteristics are affected by both genetics and environment</li>
+        </ul>
+        <p><strong>Mutation</strong>: a random change in DNA sequence. Can be caused by UV radiation, X-rays, certain chemicals (mutagens). Most mutations have no effect; some may be harmful or rarely beneficial.</p>
+      </div>
+      <div class="note-section">
+        <h3>🌍 Natural Selection and Evolution</h3>
+        <p><strong>Natural selection</strong> (Darwin's theory): the process by which organisms with advantageous characteristics are more likely to survive, reproduce, and pass on their genes.</p>
+        <p><strong>Steps:</strong></p>
+        <ul>
+          <li>Variation exists in a population (due to mutations)</li>
+          <li>More offspring produced than can survive (overproduction)</li>
+          <li>Competition for limited resources → struggle for existence</li>
+          <li>Individuals with advantageous traits are better adapted → more likely to survive (survival of the fittest)</li>
+          <li>Survivors reproduce → pass on advantageous alleles to offspring</li>
+          <li>Over many generations → allele frequency changes → evolution</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🦠 Examples of Natural Selection</h3>
+        <ul>
+          <li><strong>Antibiotic resistance</strong>: random mutation → resistant bacteria → survive treatment → reproduce → resistant strain</li>
+          <li><strong>Peppered moths</strong>: light moths camouflaged on pale trees; industrial melanism → dark trees → dark moths survived → dark allele more common</li>
+          <li><strong>Evolution</strong>: cumulative change in allele frequencies in a population over many generations, potentially leading to new species</li>
+        </ul>
+        <div class="remember-box"><div class="remember-label">Extinction</div><p>When ALL members of a species die out permanently. Caused by habitat loss, climate change, disease, hunting, competition from introduced species.</p></div>
+      </div>`,
+    cards: [
+      ["Define variation","The differences in characteristics between organisms of the same species"],
+      ["What is continuous variation? Give an example","Variation that forms a range with no distinct categories — e.g. height, mass, foot size; shown by normal distribution curve"],
+      ["What is discontinuous variation? Give an example","Variation with distinct, separate categories — e.g. blood groups (A, B, AB, O), sex, tongue rolling ability"],
+      ["What is a mutation?","A random, spontaneous change in DNA/genetic material; the source of new alleles and genetic variation"],
+      ["Name three mutagens (factors that increase mutation rate)","UV radiation, X-rays, gamma rays, certain chemicals (e.g. cigarette tar carcinogens)"],
+      ["What are the two causes of variation?","Genetic (differences in DNA) and environmental (effects of conditions like diet, sunlight, temperature)"],
+      ["Explain natural selection in 4 steps","1) Variation exists. 2) Competition → some die. 3) Adapted individuals survive and reproduce. 4) Advantageous alleles passed on"],
+      ["What is 'survival of the fittest'?","Individuals with characteristics best suited to their environment survive longer and reproduce more"],
+      ["What is evolution?","Change in allele frequencies in a population over many generations, potentially leading to new species"],
+      ["Explain the peppered moth example of natural selection","Before industrialisation: light moths camouflaged on pale trees survived. After: soot darkened trees → dark moths survived → dark allele increased"],
+      ["How does antibiotic resistance demonstrate natural selection?","Random mutation → resistant bacteria → antibiotics kill sensitive ones → resistant bacteria survive, reproduce → resistance spreads"],
+      ["What is extinction?","When ALL individuals of a species die permanently — the species no longer exists anywhere on Earth"],
+      ["Name four causes of extinction","Habitat destruction, climate change, disease, overhunting, competition from introduced/invasive species"],
+      ["What is adaptive radiation?","When a common ancestor evolves into many different species, each adapted to a different environment/niche"],
+      ["How does sexual reproduction increase variation?","Produces offspring with new combinations of alleles through fusion of gametes from two parents + crossing over in meiosis"],
+      ["What is the difference between genotypic and phenotypic variation?","Genotypic: differences in DNA/alleles. Phenotypic: observable differences in characteristics (includes both genetic and environmental effects)"],
+      ["How can the environment cause variation?","Diet affects growth; sunlight affects skin colour; exercise affects muscle mass; language affects speech — same genotype, different outcome"],
+      ["What did Darwin observe about population size?","More offspring are produced than can possibly survive — competition for limited resources follows"],
+      ["What evidence supports evolution?","Fossil record, comparative anatomy (homologous structures), DNA similarities, direct observation of evolution (antibiotic resistance)"],
+      ["What is a species?","A group of organisms that share common characteristics and can interbreed to produce fertile offspring"]
+    ]
+  },
+  {
+    id: 19,
+    title: "Organisms and Their Environment",
+    emoji: "🌍",
+    color: "#2dd4bf",
+    desc: "Ecosystems, food webs, energy flow, carbon and nitrogen cycles",
+    notes: `
+      <div class="note-section">
+        <h3>🌿 Ecological Terms</h3>
+        <table class="notes-table">
+          <tr><th>Term</th><th>Definition</th></tr>
+          <tr><td><strong>Ecosystem</strong></td><td>All living organisms in an area plus their non-living environment</td></tr>
+          <tr><td><strong>Habitat</strong></td><td>The place where an organism lives</td></tr>
+          <tr><td><strong>Population</strong></td><td>All organisms of the same species in an area at the same time</td></tr>
+          <tr><td><strong>Community</strong></td><td>All populations of different species in the same area</td></tr>
+          <tr><td><strong>Producer</strong></td><td>Photosynthetic organism (plant/algae) — makes food from sunlight</td></tr>
+          <tr><td><strong>Consumer</strong></td><td>Organism that feeds on other organisms</td></tr>
+          <tr><td><strong>Decomposer</strong></td><td>Organism that breaks down dead matter (fungi, bacteria)</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>🔗 Food Chains and Webs</h3>
+        <p>Food chains show energy flow: <strong>Producer → Primary consumer → Secondary consumer → Tertiary consumer</strong></p>
+        <p>Arrows show direction of energy flow (from eaten to eater). Only about <strong>10% of energy</strong> transfers to the next trophic level — rest lost as heat (respiration) and waste.</p>
+        <p><strong>Pyramids of numbers</strong>: numbers at each trophic level (can be inverted). <strong>Pyramids of biomass</strong>: dry mass at each level (always broadest at base). <strong>Pyramids of energy</strong>: energy at each level (always broadest at base).</p>
+      </div>
+      <div class="note-section">
+        <h3>♻️ The Carbon Cycle</h3>
+        <p>Carbon moves through ecosystems:</p>
+        <ul>
+          <li><strong>Photosynthesis</strong>: CO₂ → organic compounds (plants absorb CO₂)</li>
+          <li><strong>Respiration</strong>: organic compounds → CO₂ released (all living organisms)</li>
+          <li><strong>Decomposition</strong>: dead organisms → CO₂ released by decomposers</li>
+          <li><strong>Combustion</strong>: fossil fuels → CO₂ released (adds to greenhouse effect)</li>
+          <li><strong>Feeding</strong>: carbon passes along food chains</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🔄 The Nitrogen Cycle</h3>
+        <p>Nitrogen is needed for making proteins and nucleic acids.</p>
+        <ul>
+          <li><strong>Nitrogen fixation</strong>: N₂ → ammonia (NH₃) by nitrogen-fixing bacteria in soil/root nodules (Rhizobium)</li>
+          <li><strong>Nitrification</strong>: ammonia → nitrites → nitrates by nitrifying bacteria</li>
+          <li><strong>Denitrification</strong>: nitrates → N₂ by denitrifying bacteria (anaerobic conditions)</li>
+          <li><strong>Decomposition</strong>: dead organisms → amino acids → ammonia (by decomposers)</li>
+          <li>Plants absorb <strong>nitrates</strong> from soil (active transport) → make amino acids</li>
+        </ul>
+      </div>`,
+    cards: [
+      ["What is an ecosystem?","All living organisms (community) in an area plus the non-living (abiotic) environment, interacting together"],
+      ["What is the difference between a population and a community?","Population: all individuals of ONE species in an area. Community: all populations of ALL species in an area"],
+      ["What is a producer? Give an example","An autotrophic organism that makes its own food by photosynthesis — e.g. grass, algae, trees"],
+      ["What does the arrow in a food chain represent?","The flow of energy — from the organism being eaten to the organism eating it"],
+      ["What percentage of energy is typically transferred between trophic levels?","Only about 10% — the rest is lost as heat (respiration), movement, excretion"],
+      ["What is a pyramid of biomass?","A diagram showing the dry mass of organisms at each trophic level — always widest at the producer level"],
+      ["What is the difference between a food chain and a food web?","Food chain: one linear sequence. Food web: many interconnected food chains showing all feeding relationships in an ecosystem"],
+      ["What role do decomposers play?","Break down dead organisms and waste → release nutrients (e.g. nitrates) back into the soil for plants"],
+      ["What is the carbon cycle?","The movement of carbon through living organisms and the environment via photosynthesis, respiration, decomposition, and combustion"],
+      ["How does photosynthesis affect atmospheric CO₂?","Plants absorb CO₂ from the atmosphere and convert it to organic compounds (glucose) — reducing atmospheric CO₂"],
+      ["How does respiration affect the carbon cycle?","All organisms release CO₂ back into the atmosphere through aerobic respiration — returning carbon"],
+      ["What is nitrogen fixation? Which organisms carry it out?","Converting atmospheric N₂ into ammonia/nitrates — done by nitrogen-fixing bacteria (Rhizobium in root nodules, and free-living bacteria)"],
+      ["What are nitrifying bacteria?","Bacteria that convert ammonia → nitrites → nitrates in the soil — making nitrogen available for plants"],
+      ["What are denitrifying bacteria?","Bacteria that convert nitrates back into N₂ gas — in anaerobic (waterlogged) soil conditions"],
+      ["How do plants absorb nitrates?","By active transport through root hair cells — use energy (ATP) to absorb nitrates against concentration gradient"],
+      ["What is the role of nitrates for plants?","Used to make amino acids and proteins — essential for growth; nitrate deficiency causes stunted growth"],
+      ["What is a trophic level?","The position an organism occupies in a food chain — level 1: producers; level 2: primary consumers; etc."],
+      ["How does combustion affect the carbon cycle?","Burning fossil fuels and wood releases CO₂ that was stored for millions of years — increases atmospheric CO₂"],
+      ["What limits population growth in nature?","Food and water availability, predation, disease, competition, space, light (for plants)"],
+      ["What is meant by interdependence in an ecosystem?","All organisms depend on each other — e.g. removing one species from a food web affects all others"]
+    ]
+  },
+  {
+    id: 20,
+    title: "Human Influences on Ecosystems",
+    emoji: "🏭",
+    color: "#fb923c",
+    desc: "Pollution, deforestation, eutrophication, conservation and endangered species",
+    notes: `
+      <div class="note-section">
+        <h3>🌫️ Air Pollution</h3>
+        <ul>
+          <li><strong>Carbon dioxide</strong>: from burning fossil fuels → greenhouse effect → global warming → climate change</li>
+          <li><strong>Methane</strong>: from cattle, rice paddies, landfill → greenhouse gas</li>
+          <li><strong>Sulfur dioxide</strong>: from burning fossil fuels → acid rain → damages forests, acidifies lakes, corrodes buildings</li>
+          <li><strong>Carbon monoxide</strong>: from incomplete combustion → toxic to animals (binds haemoglobin)</li>
+          <li><strong>Smoke particles</strong>: from burning → respiratory problems</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>💧 Water Pollution and Eutrophication</h3>
+        <p><strong>Eutrophication sequence:</strong></p>
+        <ul>
+          <li>Nitrates/phosphates from fertilisers/sewage run off into water → algal bloom</li>
+          <li>Algae block light → underwater plants die</li>
+          <li>Dead plants + dying algae provide food for aerobic bacteria</li>
+          <li>Bacteria respire → use up oxygen → oxygen levels fall</li>
+          <li>Fish and other aquatic animals suffocate and die (deoxygenation)</li>
+        </ul>
+        <p><strong>Other water pollutants:</strong> Pesticides (DDT — bioaccumulation), sewage, oil spills, plastic waste.</p>
+      </div>
+      <div class="note-section">
+        <h3>🌳 Deforestation</h3>
+        <p>Causes: land for agriculture, wood for timber/fuel, urban development.</p>
+        <p><strong>Effects:</strong></p>
+        <ul>
+          <li>Loss of biodiversity — habitat destruction</li>
+          <li>Increased CO₂ in atmosphere (fewer trees to absorb CO₂)</li>
+          <li>Soil erosion (tree roots hold soil; without them, rain washes topsoil away)</li>
+          <li>Disruption of water cycle (less transpiration → less rainfall)</li>
+          <li>Flooding (trees no longer intercept rainfall or absorb water)</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🌿 Conservation</h3>
+        <p>Methods of conservation:</p>
+        <ul>
+          <li>National parks and wildlife reserves — protected habitats</li>
+          <li>Captive breeding programmes — endangered species bred in zoos → reintroduced to wild</li>
+          <li>Seed banks — store seeds of endangered plants</li>
+          <li>Legislation — hunting bans, CITES (international trade protection)</li>
+          <li>Sustainable forestry — selective logging, replanting</li>
+          <li>Reducing pollution and carbon emissions</li>
+          <li>Marine protected areas (MPAs)</li>
+        </ul>
+        <div class="remember-box blue"><div class="remember-label">Bioaccumulation</div><p>When toxins (e.g. DDT, mercury) are absorbed faster than they are broken down → concentration increases up the food chain. Top predators most affected.</p></div>
+      </div>`,
+    cards: [
+      ["What is eutrophication?","Enrichment of water with nutrients (nitrates/phosphates) → algal bloom → deoxygenation → death of aquatic life"],
+      ["Describe the sequence of events in eutrophication","Fertiliser runoff → nitrates in water → algae bloom → blocks light → plants die → bacteria decompose dead matter → use O₂ → animals suffocate"],
+      ["What causes acid rain?","Sulfur dioxide (from burning fossil fuels) dissolves in rainwater → sulfuric acid rain"],
+      ["What are the effects of acid rain?","Kills trees, acidifies lakes (kills fish), damages limestone/marble buildings and statues"],
+      ["How does deforestation contribute to climate change?","Fewer trees → less CO₂ absorbed by photosynthesis → CO₂ accumulates in atmosphere → enhanced greenhouse effect → global warming"],
+      ["Name 4 effects of deforestation","Loss of biodiversity, increased atmospheric CO₂, soil erosion, flooding, disrupted water cycle"],
+      ["What is biodiversity?","The variety of different species in an ecosystem — high biodiversity = more stable ecosystem"],
+      ["What is bioaccumulation? Give an example","Toxins (e.g. DDT, mercury) accumulate in body tissues and increase in concentration up the food chain"],
+      ["Name 4 methods of conservation","Nature reserves, captive breeding, seed banks, legislation/hunting bans, sustainable forestry"],
+      ["What is a captive breeding programme?","Breeding endangered species in zoos/sanctuaries to increase numbers, then reintroducing them to their natural habitat"],
+      ["What is sustainable development?","Development that meets the needs of the current population without compromising the ability of future generations to meet their needs"],
+      ["What causes the greenhouse effect?","CO₂, methane, and water vapour absorb outgoing infrared radiation → warm the atmosphere → global warming"],
+      ["Name 3 greenhouse gases","Carbon dioxide (CO₂), methane (CH₄), water vapour, nitrous oxide"],
+      ["What are the effects of global warming?","Rising sea levels, more extreme weather, loss of habitats (melting ice), species extinction, changes in rainfall patterns"],
+      ["How do pesticides cause problems in ecosystems?","Kill non-target organisms, persist in environment, bioaccumulate in food chains, reduce biodiversity"],
+      ["What is sustainable fishing?","Managing fish stocks to prevent overfishing — using fishing quotas, size limits, mesh sizes to allow young fish to escape"],
+      ["What is the role of seed banks?","Preserve seeds from thousands of plant species — insurance against extinction; source for future restoration"],
+      ["Why is deforestation linked to flooding?","Trees intercept rainfall and roots absorb water — without trees, rain runs straight off land → rivers flood quickly"],
+      ["What is the main source of greenhouse gas emissions causing climate change?","Burning fossil fuels (coal, oil, gas) for energy, transport, and industry — releases stored carbon as CO₂"],
+      ["How can individuals reduce their impact on ecosystems?","Reduce energy use, eat less meat, recycle, use public transport, buy sustainable products, reduce plastic use"]
+    ]
+  },
+  {
+    id: 21,
+    title: "Biotechnology and Genetic Engineering",
+    emoji: "🔬",
+    color: "#c084fc",
+    desc: "Fermentation, genetic engineering, insulin production and selective breeding",
+    notes: `
+      <div class="note-section">
+        <h3>🍺 Fermentation</h3>
+        <p><strong>Fermentation</strong> uses microorganisms (bacteria/yeast/fungi) to make useful products.</p>
+        <table class="notes-table">
+          <tr><th>Product</th><th>Organism</th><th>Process</th></tr>
+          <tr><td>Yoghurt</td><td>Lactobacillus bacteria</td><td>Lactose → lactic acid (acidifies milk → thickens)</td></tr>
+          <tr><td>Bread</td><td>Yeast</td><td>Glucose → CO₂ (dough rises) + ethanol (evaporates)</td></tr>
+          <tr><td>Beer/wine</td><td>Yeast</td><td>Glucose → ethanol + CO₂ (anaerobic fermentation)</td></tr>
+          <tr><td>Penicillin</td><td>Penicillium mould</td><td>Grown in bioreactors → antibiotic extracted</td></tr>
+          <tr><td>Biogas</td><td>Anaerobic bacteria</td><td>Organic matter → methane (CH₄) + CO₂</td></tr>
+        </table>
+      </div>
+      <div class="note-section">
+        <h3>⚗️ Industrial Fermenters (Bioreactors)</h3>
+        <p>Large vessels used to grow microorganisms under controlled conditions:</p>
+        <ul>
+          <li>Temperature controlled (water jacket, cooling coils)</li>
+          <li>pH monitored and adjusted</li>
+          <li>Nutrients (glucose, minerals) supplied continuously</li>
+          <li>Air supply (for aerobic processes) or kept anaerobic</li>
+          <li>Stirrer to mix contents</li>
+          <li>Sterile conditions to prevent contamination</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🧬 Genetic Engineering</h3>
+        <p>The process of changing an organism's genotype by inserting a gene from another organism. Steps for insulin production:</p>
+        <ul>
+          <li>Identify and cut out the human <strong>insulin gene</strong> from human DNA using <strong>restriction enzymes</strong></li>
+          <li>Cut open a bacterial <strong>plasmid</strong> with the same restriction enzyme (producing complementary sticky ends)</li>
+          <li>Insert human insulin gene into plasmid using <strong>ligase</strong> enzyme (DNA ligase joins the sticky ends)</li>
+          <li>Plasmid is a <strong>vector</strong> — inserted into a bacterium (<em>E. coli</em>)</li>
+          <li>Bacteria grown in fermenters → produce human insulin in large quantities</li>
+          <li>Insulin extracted and purified for diabetic patients</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3>🌽 GM Organisms and Selective Breeding</h3>
+        <p><strong>Genetically modified (GM) crops:</strong></p>
+        <ul>
+          <li>GM golden rice: contains beta-carotene gene (Vitamin A precursor) — addresses Vitamin A deficiency</li>
+          <li>Herbicide-resistant crops: can survive weedkiller application</li>
+          <li>Bt corn: contains toxin gene from Bacillus thuringiensis → pest resistant</li>
+        </ul>
+        <p><strong>Selective breeding (artificial selection):</strong> Humans choose organisms with desired traits and breed them → offspring more likely to have desired trait. Over many generations → greatly improved varieties.</p>
+        <p><strong>Cloning:</strong> Producing genetically identical copies. Plant cloning: cuttings, tissue culture. Animal cloning: embryo splitting, somatic cell nuclear transfer (Dolly the sheep).</p>
+      </div>`,
+    cards: [
+      ["What is genetic engineering?","Changing an organism's genome by inserting a gene (usually from another species) to give it a new characteristic"],
+      ["What are restriction enzymes?","Enzymes that cut DNA at specific sequences, producing 'sticky ends' — used to cut out genes for genetic engineering"],
+      ["What is a plasmid?","A small circular piece of DNA found in bacteria — used as a vector to carry genes into host cells in genetic engineering"],
+      ["What is DNA ligase?","An enzyme that joins (seals) sticky ends of DNA — used to insert a gene into a plasmid in genetic engineering"],
+      ["Describe how insulin is made by genetic engineering","Human insulin gene cut out with restriction enzyme → inserted into bacterial plasmid → plasmid into E. coli → bacteria grown in fermenter → insulin extracted"],
+      ["What is a fermenter (bioreactor)?","A large vessel used to grow microorganisms under controlled conditions of temperature, pH, nutrients, and oxygen"],
+      ["What conditions are controlled in a fermenter?","Temperature, pH, nutrient supply, oxygen levels (stirring/air supply), sterile conditions to prevent contamination"],
+      ["How is yoghurt made by biotechnology?","Lactobacillus bacteria ferment lactose in milk → lactic acid → lowers pH → milk proteins denature → yoghurt thickens"],
+      ["What do yeast cells produce during fermentation?","Ethanol (alcohol) and carbon dioxide — via anaerobic respiration of glucose"],
+      ["What is biogas? How is it produced?","A mixture mainly of methane (CH₄) and CO₂ — produced by anaerobic bacteria breaking down organic waste"],
+      ["What is selective breeding (artificial selection)?","Choosing and breeding organisms with desired traits over many generations to increase frequency of those traits"],
+      ["Give an example of selective breeding in agriculture","Breeding high-yield dairy cows; disease-resistant wheat; fast-growing chickens; dogs selectively bred for specific traits"],
+      ["What is a GM crop? Give one example","A crop with a gene from another organism inserted — e.g. Golden Rice (produces beta-carotene/Vitamin A precursor)"],
+      ["What are the potential benefits of GM crops?","Increased yield, pest/disease resistance, improved nutritional value, drought resistance, herbicide tolerance"],
+      ["What are the concerns about GM crops?","Unintended effects on ecosystems, reduced biodiversity, ethical concerns, dominance of GM seed companies, unknown long-term effects"],
+      ["What is cloning?","Producing genetically identical copies (clones) of an organism — can be done with plants (cuttings) or animals (nuclear transfer)"],
+      ["How was Dolly the sheep cloned?","Nucleus from adult sheep somatic cell → inserted into enucleated egg cell → electrically fused → implanted in surrogate mother"],
+      ["What is tissue culture in plants?","A method of cloning plants by growing small pieces of tissue on sterile nutrient medium → many identical plantlets"],
+      ["What is penicillin? How is it produced industrially?","An antibiotic produced by the mould Penicillium — grown in industrial fermenters, then extracted and purified"],
+      ["What are the ethical issues of genetic engineering?","Playing God / unnaturalness; unknown risks; patenting of genes; inequality of access to GM medicines; animal welfare in cloning"]
+    ]
+  }
+];
+
+// ─── RENDER TOPIC TILES ───
+function renderTiles() {
+  const grid = document.getElementById('topics-grid');
+  grid.innerHTML = '';
+  topics.forEach(t => {
+    const tile = document.createElement('div');
+    tile.className = 'topic-tile';
+    tile.style.setProperty('--tile-color', t.color);
+    tile.style.setProperty('--tile-glow', hexToRgba(t.color, 0.15));
+    tile.onclick = () => openTopic(t.id);
+    tile.innerHTML = `
+      <div class="tile-number">TOPIC ${String(t.id).padStart(2,'0')}</div>
+      <span class="tile-emoji">${t.emoji}</span>
+      <div class="tile-name">${t.title}</div>
+      <div class="tile-desc">${t.desc}</div>
+      <div class="tile-footer">
+        <div class="tile-tags"><span class="tile-tag">Notes</span><span class="tile-tag">20 Cards</span></div>
+        <span class="tile-arrow">→</span>
+      </div>`;
+    grid.appendChild(tile);
+  });
+}
+
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// ─── OPEN TOPIC ───
+let currentTopic = null;
+function openTopic(id) {
+  currentTopic = topics.find(t => t.id === id);
+  const c = currentTopic;
+  document.documentElement.style.setProperty('--active-color', c.color);
+  document.getElementById('home-view').style.display = 'none';
+  const tv = document.getElementById('topic-view');
+  tv.style.display = 'block';
+  document.getElementById('topic-badge').textContent = `Topic ${c.id} of 21`;
+  document.getElementById('topic-badge').style.cssText = `background:${hexToRgba(c.color,0.15)};border:1px solid ${hexToRgba(c.color,0.35)};color:${c.color};font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 0.9rem;border-radius:100px;display:inline-block;margin-bottom:1rem;`;
+  document.getElementById('topic-title').innerHTML = `${c.emoji} ${c.title}`;
+  document.getElementById('topic-subtitle').textContent = c.desc;
+  document.querySelector('#tab-notes').style.cssText = '';
+  document.querySelector('#tab-fc').style.cssText = '';
+  showTab('notes');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  document.getElementById('home-view').style.display = 'block';
+  document.getElementById('topic-view').style.display = 'none';
+  currentTopic = null;
+}
+
+// ─── TABS ───
+function showTab(tab) {
+  const notesBtn = document.getElementById('tab-notes');
+  const fcBtn = document.getElementById('tab-fc');
+  const notesDiv = document.getElementById('notes-content');
+  const fcDiv = document.getElementById('flashcards-content');
+
+  if (tab === 'notes') {
+    notesBtn.classList.add('active');
+    fcBtn.classList.remove('active');
+    notesDiv.style.display = 'block';
+    fcDiv.style.display = 'none';
+    renderNotes();
+  } else {
+    fcBtn.classList.add('active');
+    notesBtn.classList.remove('active');
+    notesDiv.style.display = 'none';
+    fcDiv.style.display = 'block';
+    renderCards();
+  }
+}
+
+function renderNotes() {
+  const c = currentTopic;
+  document.getElementById('notes-content').innerHTML = `<div class="notes-body">${c.notes}</div>`;
+}
+
+function renderCards() {
+  const c = currentTopic;
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  c.cards.forEach((card, i) => {
+    const div = document.createElement('div');
+    div.className = 'flashcard';
+    div.innerHTML = `
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="fc-card-num">Q ${String(i+1).padStart(2,'0')} / ${c.cards.length}</div>
+          <div class="fc-question">${card[0]}</div>
+          <div class="fc-hint">Tap to reveal answer →</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="fc-flip-label">Answer</div>
+          <div class="fc-answer">${card[1]}</div>
+          <div class="fc-hint">Tap to flip back</div>
+        </div>
+      </div>`;
+    div.onclick = () => div.classList.toggle('flipped');
+    grid.appendChild(div);
+  });
+}
+
+// ─── INIT ───
+renderTiles();
+</script>
+</body>
+</html>
